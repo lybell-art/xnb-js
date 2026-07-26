@@ -1,0 +1,19 @@
+{
+  "name": "@lijspoop/xnb",
+  "version": "0.1.0",
+  "license": "LGPL-3.0-or-later",
+  "exports": "./src/mod.ts",
+  "imports": {
+    "pngjs": "npm:pngjs@^7.0.0"
+  },
+  "publish": {
+    "include": [
+      "src",
+      "LICENSE",
+      "README.md"
+    ],
+    "exclude": [
+      "tests"
+    ]
+  }
+}

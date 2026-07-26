@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Readers - default - @lijspoop&#x2F;xnb documentation</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="doc-current-file" content=".">
+  <link rel="stylesheet" href="..&#x2F;styles.css">
+  <link rel="stylesheet" href="..&#x2F;page.css">
+  <link id="ddocResetStylesheet" rel="stylesheet" href="..&#x2F;reset.css"><link href="../comrak.css" rel="stylesheet" /><link href="../prism.css" rel="stylesheet" /><script src="../prism.js"></script><script src="..&#x2F;script.js" defer></script>
+  <script src="..&#x2F;darkmode_toggle.js"></script><script src="..&#x2F;search_index.js" defer></script>
+    <script src="..&#x2F;fuse.js" defer></script>
+    <script src="..&#x2F;search.js" defer></script></head>
+<body>
+<div class="ddoc">
+<div><nav id="topnav">
+  <div class="h-full">
+    <div class="flex items-center"><ul class="breadcrumbs">
+  <li>
+    <a href="..&#x2F;" class="contextLink">@lijspoop&#x2F;xnb</a>
+  </li><span class="text-black dark:text-white"><svg
+  width="16"
+  height="16"
+  viewBox="0 0 16 16"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M5.76748 11.8159C5.5378 11.577 5.54525 11.1972 5.78411 10.9675L8.93431 8L5.78411 5.0325C5.54525 4.80282 5.5378 4.423 5.76748 4.18413C5.99715 3.94527 6.37698 3.93782 6.61584 4.1675L10.2158 7.5675C10.3335 7.68062 10.4 7.83679 10.4 8C10.4 8.16321 10.3335 8.31938 10.2158 8.4325L6.61584 11.8325C6.37698 12.0622 5.99715 12.0547 5.76748 11.8159Z"
+    fill="currentColor"
+  />
+</svg>
+</span><a href="..&#x2F;" class="contextLink">default</a><span class="text-black dark:text-white"><svg
+  width="16"
+  height="16"
+  viewBox="0 0 16 16"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M5.76748 11.8159C5.5378 11.577 5.54525 11.1972 5.78411 10.9675L8.93431 8L5.78411 5.0325C5.54525 4.80282 5.5378 4.423 5.76748 4.18413C5.99715 3.94527 6.37698 3.93782 6.61584 4.1675L10.2158 7.5675C10.3335 7.68062 10.4 7.83679 10.4 8C10.4 8.16321 10.3335 8.31938 10.2158 8.4325L6.61584 11.8325C6.37698 12.0622 5.99715 12.0547 5.76748 11.8159Z"
+    fill="currentColor"
+  />
+</svg>
+</span>
+
+    <ul><li>Readers</li></ul></ul>
+</div>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" style="display: none;"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path
+    d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"
+  />
+</svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  class="hidden"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path
+    d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"
+  />
+  <path
+    d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z"
+  />
+  <path
+    d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"
+  />
+  <path
+    d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"
+  />
+  <path
+    d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"
+  />
+  <path
+    d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z"
+  />
+  <path
+    d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"
+  />
+  <path
+    d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"
+  />
+  <path
+    d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"
+  />
+</svg>
+</button>
+
+        <input
+          type="text"
+          id="searchbar"
+          style="display: none;"
+          class="py-2 px-2.5 mx-1 rounded text-sm border border-gray-300 bg-transparent dark:bg-gray-800 dark:border-gray-700"
+          />
+    </div>
+  </div>
+</nav>
+<div id="searchResults"></div><div id="content"><main class="symbolGroup" id="symbol_Readers"><article>
+      <div class="symbolTitle">
+        <div>
+          <div class="text-2xl leading-none break-all">
+            <span class="text-Namespace">namespace</span>&nbsp;<span class="font-bold">Readers</span>
+          </div></div><a
+  class="sourceButton"
+  href="file:&#x2F;&#x2F;&#x2F;D:&#x2F;source&#x2F;repos&#x2F;xnb-ts&#x2F;packages&#x2F;xnb&#x2F;src&#x2F;mod.ts"><svg
+  width="14"
+  height="14"
+  viewBox="0 0 14 14"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M3.16675 12.6667H11.3334C11.6428 12.6667 11.9396 12.5438 12.1584 12.325C12.3772 12.1062 12.5001 11.8094 12.5001 11.5V4.20834L9.29175 1H4.33342C4.024 1 3.72725 1.12292 3.50846 1.34171C3.28966 1.5605 3.16675 1.85725 3.16675 2.16667V4.5"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M6.08334 10.3333L7.83334 8.58334L6.08334 6.83334M3.75 6.83334L2 8.58334L3.75 10.3333M9.00001 1V4.5H12.5L9.00001 1Z"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
+</a>
+</div><div><div class="space-y-7" id=""><section class="section"  id="classes"><div>
+      <h2 class="anchorable mb-1"><a href="#classes" class="anchor" aria-label="Anchor" tabIndex="-1"><svg
+  width="16"
+  height="16"
+  viewBox="0 0 14 14"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g clip-path="url(#clip0_1081_1237)">
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M6.80328 2.8656C6.68736 2.99 6.62425 3.15454 6.62725 3.32456C6.63025 3.49457 6.69913 3.65678 6.81936 3.77702C6.9396 3.89725 7.10181 3.96613 7.27182 3.96913C7.44184 3.97213 7.60638 3.90902 7.73078 3.7931L8.82453 2.69935C8.98712 2.53676 9.18015 2.40778 9.39259 2.31978C9.60503 2.23179 9.83272 2.1865 10.0627 2.1865C10.2926 2.1865 10.5203 2.23179 10.7327 2.31978C10.9452 2.40778 11.1382 2.53676 11.3008 2.69935C11.4634 2.86194 11.5923 3.05497 11.6803 3.2674C11.7683 3.47984 11.8136 3.70753 11.8136 3.93747C11.8136 4.16741 11.7683 4.3951 11.6803 4.60754C11.5923 4.81998 11.4634 5.013 11.3008 5.1756L9.11328 7.3631C8.95075 7.52581 8.75775 7.65488 8.5453 7.74295C8.33285 7.83102 8.10513 7.87635 7.87516 7.87635C7.64518 7.87635 7.41746 7.83102 7.20501 7.74295C6.99256 7.65488 6.79956 7.52581 6.63703 7.3631C6.51263 7.24718 6.34809 7.18407 6.17807 7.18707C6.00806 7.19007 5.84585 7.25894 5.72561 7.37918C5.60538 7.49942 5.5365 7.66163 5.5335 7.83164C5.5305 8.00165 5.59361 8.1662 5.70953 8.2906C5.99391 8.57501 6.33154 8.80062 6.70312 8.95455C7.0747 9.10847 7.47296 9.18769 7.87516 9.18769C8.27736 9.18769 8.67562 9.10847 9.0472 8.95455C9.41878 8.80062 9.7564 8.57501 10.0408 8.2906L12.2283 6.1031C12.8026 5.52874 13.1253 4.74974 13.1253 3.93747C13.1253 3.12521 12.8026 2.34621 12.2283 1.77185C11.6539 1.19749 10.8749 0.874817 10.0627 0.874817C9.25039 0.874817 8.47139 1.19749 7.89703 1.77185L6.80328 2.8656ZM2.69953 11.3006C2.53682 11.1381 2.40774 10.9451 2.31968 10.7326C2.23161 10.5202 2.18628 10.2924 2.18628 10.0625C2.18628 9.8325 2.23161 9.60477 2.31968 9.39233C2.40774 9.17988 2.53682 8.98688 2.69953 8.82435L4.88703 6.63685C5.04956 6.47414 5.24256 6.34506 5.45501 6.25699C5.66746 6.16893 5.89518 6.1236 6.12516 6.1236C6.35513 6.1236 6.58285 6.16893 6.7953 6.25699C7.00775 6.34506 7.20075 6.47414 7.36328 6.63685C7.48768 6.75277 7.65223 6.81588 7.82224 6.81288C7.99225 6.80988 8.15446 6.741 8.2747 6.62077C8.39494 6.50053 8.46381 6.33832 8.46681 6.1683C8.46981 5.99829 8.4067 5.83375 8.29078 5.70935C8.0064 5.42494 7.66878 5.19933 7.2972 5.0454C6.92562 4.89148 6.52736 4.81225 6.12516 4.81225C5.72296 4.81225 5.3247 4.89148 4.95312 5.0454C4.58154 5.19933 4.24391 5.42494 3.95953 5.70935L1.77203 7.89685C1.19767 8.47121 0.875 9.25021 0.875 10.0625C0.875 10.8747 1.19767 11.6537 1.77203 12.2281C2.34639 12.8025 3.12539 13.1251 3.93766 13.1251C4.74992 13.1251 5.52892 12.8025 6.10328 12.2281L7.19703 11.1343C7.31295 11.0099 7.37606 10.8454 7.37306 10.6754C7.37006 10.5054 7.30119 10.3432 7.18095 10.2229C7.06071 10.1027 6.8985 10.0338 6.72849 10.0308C6.55848 10.0278 6.39393 10.0909 6.26953 10.2068L5.17578 11.3006C5.01325 11.4633 4.82025 11.5924 4.6078 11.6805C4.39535 11.7685 4.16763 11.8138 3.93766 11.8138C3.70768 11.8138 3.47996 11.7685 3.26751 11.6805C3.05506 11.5924 2.86206 11.4633 2.69953 11.3006Z"
+      fill="currentColor"
+    />
+  </g>
+  <defs>
+    <clipPath id="clip0_1081_1237">
+      <rect width="14" height="14" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
+</a>
+Classes</h2></div><div class="namespaceSection"><div id="namespace_readers_arrayreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html" title="Readers.ArrayReader">
+			    <span>Readers.ArrayReader</span><span>(<span><span>reader<span>: <span class="td-ref">BaseReader</span></span></span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Array Reader – читает/пишет массивы элементов произвольного типа.</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type<span>: <span class="td-kw">string</span></span></span></span>)<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()<span>: (<span><span class="td-kw">string</span><span class="td-op"> | </span><span class="td-kw">null</span></span>)[]</span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_read_0">
+                  <span>read</span><span><span>&lt;<span><span class="td-tp">T</span></span>&gt;</span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferReader</span></span></span>,</div><div><span>resolver<span>: <span class="td-ref">App.ReaderResolver</span></span></span></div></div>)<span>: <span class="td-ref">T</span>[]</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Читает массив из буфера.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#property_reader">
+                  <span>reader</span><span>: <span class="td-ref">BaseReader</span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_tostring_0">
+                  <span>toString</span><span>()<span>: <span class="td-kw">string</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_type_0">
+                  <span>type</span><span>()<span>: <span class="td-kw">string</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ArrayReader.html#method_write_0">
+                  <span>write</span><span><span>&lt;<span><span class="td-tp">T</span></span>&gt;</span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferWriter</span></span></span>,</div><div><span>content<span>: <span class="td-ref">T</span>[]</span></span>,</div><div><span>resolver<span>: <span><span class="td-ref">App.ReaderResolver</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Записывает массив в буфер.</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_basereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html" title="Readers.BaseReader">
+			    <span>Readers.BaseReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Абстрактный базовый класс для всех ридеров.
+Определяет интерфейс чтения/записи типов в формате XNB.</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Имеет ли ридер подтип (например, <code>Nullable&lt;T&gt;</code>)</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type<span>: <span class="td-kw">string</span></span></span></span>)<span>: <span class="td-kw">boolean</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Проверяет, соответствует ли строка типа данному ридеру</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Является ли тип примитивным (value type).
+Для примитивов не записывается индекс ридера.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()<span>: <span class="td-ref">TypeList</span>[]</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Список типов, которые обрабатывает этот ридер</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferReader</span></span></span>,</div><div><span>resolver<span>: <span class="td-ref">App.ReaderResolver</span></span></span></div></div>)<span>: <span class="td-kw">any</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Читает значение из буфера.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_tostring_0">
+                  <span>toString</span><span>()<span>: <span class="td-kw">string</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Строковое представление ридера (обычно его тип)</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_type_0">
+                  <span>type</span><span>()<span>: <span class="td-kw">string</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Возвращает имя типа, отсекая суффикс &quot;Reader&quot; от имени класса.
+Например, <code>StringReader</code> → <code>&quot;String&quot;</code>.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferWriter</span></span></span>,</div><div><span>content<span>: <span class="td-kw">any</span></span></span>,</div><div><span>resolver<span>: <span><span class="td-ref">App.ReaderResolver</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Записывает значение в буфер.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReader.html#method_writeindex_0">
+                  <span>writeIndex</span><span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferWriter</span></span></span>,</div><div><span>resolver<span>: <span><span class="td-ref">App.ReaderResolver</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Записывает индекс этого ридера в поток (7‑битное кодирование).
+Используется для непримитивных типов.</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_bmfontreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BmFontReader.html" title="Readers.BmFontReader">
+			    <span>Readers.BmFontReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>BmFont Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BmFontReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BmFontReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BmFontReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads BmFont from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BmFontReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes BmFont into buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_booleanreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BooleanReader.html" title="Readers.BooleanReader">
+			    <span>Readers.BooleanReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Boolean Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BooleanReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BooleanReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Boolean from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BooleanReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Boolean into buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_charreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.CharReader.html" title="Readers.CharReader">
+			    <span>Readers.CharReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Char Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.CharReader.html#method__getcharsize_0">
+                  <span>_getCharSize</span><span>(<span><span>byte</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Gets size of char for some special characters that are more than one byte.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.CharReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.CharReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Char from the buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.CharReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Char into buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_dictionaryreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html" title="Readers.DictionaryReader">
+			    <span>Readers.DictionaryReader</span><span>(<div class="ml-4"><div><span>key</span>,</div><div><span>value</span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Dictionary Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>resolver</span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Dictionary from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#accessor_type">
+                  <span>type</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DictionaryReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Dictionary into buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_doublereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DoubleReader.html" title="Readers.DoubleReader">
+			    <span>Readers.DoubleReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Double Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DoubleReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DoubleReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Double from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.DoubleReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Double into buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_effectreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EffectReader.html" title="Readers.EffectReader">
+			    <span>Readers.EffectReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Effect Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EffectReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EffectReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EffectReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EffectReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Effects into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_enumreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EnumReader.html" title="Readers.EnumReader">
+			    <span>Readers.EnumReader</span></a><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EnumReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.EnumReader.html#accessor_type">
+                  <span>type</span><span>()</span></a></li></ul></div>
+    </div><div id="namespace_readers_int32reader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Int32Reader.html" title="Readers.Int32Reader">
+			    <span>Readers.Int32Reader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Int32 Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Int32Reader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Int32Reader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Int32 from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Int32Reader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Int32 and returns buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_lightweighttexture2dreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html" title="Readers.LightweightTexture2DReader">
+			    <span>Readers.LightweightTexture2DReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Lightweight Texture2D Reader. Exclude DXT compressors.</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Texture2D from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html#method_type_0">
+                  <span>type</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.LightweightTexture2DReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Texture2D into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_listreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html" title="Readers.ListReader">
+			    <span>Readers.ListReader</span><span>(<span><span>reader</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>List Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>resolver</span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads List from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#accessor_type">
+                  <span>type</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ListReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes List into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_nullablereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html" title="Readers.NullableReader">
+			    <span>Readers.NullableReader</span><span>(<span><span>reader</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Nullable Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>resolver<span class="td-op">?</span><span>: <span class="td-kw">null</span></span></span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Nullable type from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#accessor_type">
+                  <span>type</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.NullableReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content<span class="td-op">?</span><span>: <span class="td-kw">null</span></span></span>,</div><div><span>resolver<span class="td-op">?</span><span>: <span class="td-kw">null</span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Nullable into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_pointreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.PointReader.html" title="Readers.PointReader">
+			    <span>Readers.PointReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Point Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.PointReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.PointReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Rectangle from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.PointReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Effects into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_rectanglereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.RectangleReader.html" title="Readers.RectangleReader">
+			    <span>Readers.RectangleReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Rectangle Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.RectangleReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.RectangleReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Rectangle from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.RectangleReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Effects into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_reflectivereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html" title="Readers.ReflectiveReader">
+			    <span>Readers.ReflectiveReader</span><span>(<span><span>reader</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reflective Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>resolver</span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Reflection data from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#accessor_type">
+                  <span>type</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.ReflectiveReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Reflection data and returns buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_singlereader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SingleReader.html" title="Readers.SingleReader">
+			    <span>Readers.SingleReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Single Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SingleReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SingleReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Single from the buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SingleReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_spritefontreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html" title="Readers.SpriteFontReader">
+			    <span>Readers.SpriteFontReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>SpriteFont Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html#method_read_0">
+                  <span>read</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>resolver</span></div></div>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads SpriteFont from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.SpriteFontReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_stringreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.StringReader.html" title="Readers.StringReader">
+			    <span>Readers.StringReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>String Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.StringReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.StringReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.StringReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads String from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.StringReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>string</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes the string to the buffer.</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_tbinreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TBinReader.html" title="Readers.TBinReader">
+			    <span>Readers.TBinReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>TBin Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TBinReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TBinReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TBinReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TBinReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_texture2dreader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Texture2DReader.html" title="Readers.Texture2DReader">
+			    <span>Readers.Texture2DReader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Texture2D Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Texture2DReader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Texture2DReader.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Texture2DReader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Texture2D from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Texture2DReader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Writes Texture2D into the buffer</p>
+</div></div></li></ul></div>
+    </div><div id="namespace_readers_uint32reader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.UInt32Reader.html" title="Readers.UInt32Reader">
+			    <span>Readers.UInt32Reader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>UInt32 Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.UInt32Reader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.UInt32Reader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads UInt32 from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.UInt32Reader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_vector2reader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector2Reader.html" title="Readers.Vector2Reader">
+			    <span>Readers.Vector2Reader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Vector2 Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector2Reader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector2Reader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Vector2 from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector2Reader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_vector3reader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector3Reader.html" title="Readers.Vector3Reader">
+			    <span>Readers.Vector3Reader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Vector3 Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector3Reader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector3Reader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Vector3 from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector3Reader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_vector4reader" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Class bg-Class/15 dark:text-ClassDark dark:bg-ClassDark/15" title="Class">c</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector4Reader.html" title="Readers.Vector4Reader">
+			    <span>Readers.Vector4Reader</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Vector4 Reader</p>
+</div></div><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector4Reader.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type</span></span>)</span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector4Reader.html#method_read_0">
+                  <span>read</span><span>(<span><span>buffer</span></span>)</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Reads Vector4 from buffer.</p>
+</div></div></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.Vector4Reader.html#method_write_0">
+                  <span>write</span><span>(<div class="ml-4"><div><span>buffer</span>,</div><div><span>content</span>,</div><div><span>resolver</span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div></div>
+</section>
+<section class="section"  id="interfaces"><div>
+      <h2 class="anchorable mb-1"><a href="#interfaces" class="anchor" aria-label="Anchor" tabIndex="-1"><svg
+  width="16"
+  height="16"
+  viewBox="0 0 14 14"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g clip-path="url(#clip0_1081_1237)">
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M6.80328 2.8656C6.68736 2.99 6.62425 3.15454 6.62725 3.32456C6.63025 3.49457 6.69913 3.65678 6.81936 3.77702C6.9396 3.89725 7.10181 3.96613 7.27182 3.96913C7.44184 3.97213 7.60638 3.90902 7.73078 3.7931L8.82453 2.69935C8.98712 2.53676 9.18015 2.40778 9.39259 2.31978C9.60503 2.23179 9.83272 2.1865 10.0627 2.1865C10.2926 2.1865 10.5203 2.23179 10.7327 2.31978C10.9452 2.40778 11.1382 2.53676 11.3008 2.69935C11.4634 2.86194 11.5923 3.05497 11.6803 3.2674C11.7683 3.47984 11.8136 3.70753 11.8136 3.93747C11.8136 4.16741 11.7683 4.3951 11.6803 4.60754C11.5923 4.81998 11.4634 5.013 11.3008 5.1756L9.11328 7.3631C8.95075 7.52581 8.75775 7.65488 8.5453 7.74295C8.33285 7.83102 8.10513 7.87635 7.87516 7.87635C7.64518 7.87635 7.41746 7.83102 7.20501 7.74295C6.99256 7.65488 6.79956 7.52581 6.63703 7.3631C6.51263 7.24718 6.34809 7.18407 6.17807 7.18707C6.00806 7.19007 5.84585 7.25894 5.72561 7.37918C5.60538 7.49942 5.5365 7.66163 5.5335 7.83164C5.5305 8.00165 5.59361 8.1662 5.70953 8.2906C5.99391 8.57501 6.33154 8.80062 6.70312 8.95455C7.0747 9.10847 7.47296 9.18769 7.87516 9.18769C8.27736 9.18769 8.67562 9.10847 9.0472 8.95455C9.41878 8.80062 9.7564 8.57501 10.0408 8.2906L12.2283 6.1031C12.8026 5.52874 13.1253 4.74974 13.1253 3.93747C13.1253 3.12521 12.8026 2.34621 12.2283 1.77185C11.6539 1.19749 10.8749 0.874817 10.0627 0.874817C9.25039 0.874817 8.47139 1.19749 7.89703 1.77185L6.80328 2.8656ZM2.69953 11.3006C2.53682 11.1381 2.40774 10.9451 2.31968 10.7326C2.23161 10.5202 2.18628 10.2924 2.18628 10.0625C2.18628 9.8325 2.23161 9.60477 2.31968 9.39233C2.40774 9.17988 2.53682 8.98688 2.69953 8.82435L4.88703 6.63685C5.04956 6.47414 5.24256 6.34506 5.45501 6.25699C5.66746 6.16893 5.89518 6.1236 6.12516 6.1236C6.35513 6.1236 6.58285 6.16893 6.7953 6.25699C7.00775 6.34506 7.20075 6.47414 7.36328 6.63685C7.48768 6.75277 7.65223 6.81588 7.82224 6.81288C7.99225 6.80988 8.15446 6.741 8.2747 6.62077C8.39494 6.50053 8.46381 6.33832 8.46681 6.1683C8.46981 5.99829 8.4067 5.83375 8.29078 5.70935C8.0064 5.42494 7.66878 5.19933 7.2972 5.0454C6.92562 4.89148 6.52736 4.81225 6.12516 4.81225C5.72296 4.81225 5.3247 4.89148 4.95312 5.0454C4.58154 5.19933 4.24391 5.42494 3.95953 5.70935L1.77203 7.89685C1.19767 8.47121 0.875 9.25021 0.875 10.0625C0.875 10.8747 1.19767 11.6537 1.77203 12.2281C2.34639 12.8025 3.12539 13.1251 3.93766 13.1251C4.74992 13.1251 5.52892 12.8025 6.10328 12.2281L7.19703 11.1343C7.31295 11.0099 7.37606 10.8454 7.37306 10.6754C7.37006 10.5054 7.30119 10.3432 7.18095 10.2229C7.06071 10.1027 6.8985 10.0338 6.72849 10.0308C6.55848 10.0278 6.39393 10.0909 6.26953 10.2068L5.17578 11.3006C5.01325 11.4633 4.82025 11.5924 4.6078 11.6805C4.39535 11.7685 4.16763 11.8138 3.93766 11.8138C3.70768 11.8138 3.47996 11.7685 3.26751 11.6805C3.05506 11.5924 2.86206 11.4633 2.69953 11.3006Z"
+      fill="currentColor"
+    />
+  </g>
+  <defs>
+    <clipPath id="clip0_1081_1237">
+      <rect width="14" height="14" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
+</a>
+Interfaces</h2></div><div class="namespaceSection"><div id="namespace_readers_basereaderconstructor" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html" title="Readers.BaseReaderConstructor">
+			    <span>Readers.BaseReaderConstructor</span></a><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_hassubtype_0">
+                  <span>hasSubType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_istypeof_0">
+                  <span>isTypeOf</span><span>(<span><span>type<span>: <span class="td-kw">string</span></span></span></span>)<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_isvaluetype_0">
+                  <span>isValueType</span><span>()<span>: <span class="td-kw">boolean</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_parsetypelist_0">
+                  <span>parseTypeList</span><span>()<span>: <span class="td-kw">string</span>[]</span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_read_0">
+                  <span>read</span><span><span>&lt;<span><span class="td-tp">T</span></span>&gt;</span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferReader</span></span></span>,</div><div><span>resolver<span>: <span class="td-ref">App.ReaderResolver</span></span></span></div></div>)<span>: <span class="td-ref">T</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_tostring_0">
+                  <span>toString</span><span>()<span>: <span class="td-kw">string</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_type_0">
+                  <span>type</span><span>()<span>: <span class="td-kw">string</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_write_0">
+                  <span>write</span><span><span>&lt;<span><span class="td-tp">T</span></span>&gt;</span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferWriter</span></span></span>,</div><div><span>content<span>: <span class="td-ref">T</span></span></span>,</div><div><span>resolver<span>: <span><span class="td-ref">App.ReaderResolver</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.BaseReaderConstructor.html#method_writeindex_0">
+                  <span>writeIndex</span><span>(<div class="ml-4"><div><span>buffer<span>: <span class="td-ref">App.BufferWriter</span></span></span>,</div><div><span>resolver<span>: <span><span class="td-ref">App.ReaderResolver</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></span></div></div>)<span>: <span class="td-kw">void</span></span></span></a></li></ul></div>
+    </div><div id="namespace_readers_xnbcontentobject" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.XnbContentObject.html" title="Readers.XnbContentObject">
+			    <span>Readers.XnbContentObject</span></a><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.XnbContentObject.html#property_export">
+                  <span>export</span><span>: <span class="td-ref">XnbExport</span></span></a></li></ul></div>
+    </div><div id="namespace_readers_xnbexport" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.XnbExport.html" title="Readers.XnbExport">
+			    <span>Readers.XnbExport</span></a><ul class="namespaceItemContentSubItems"><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.XnbExport.html#property_data">
+                  <span>data</span><span>: <span class="td-kw">unknown</span></span></a></li><li>
+                <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.XnbExport.html#property_type">
+                  <span>type</span><span>: <span class="td-kw">string</span></span></a></li></ul></div>
+    </div></div>
+</section>
+<section class="section"  id="type-aliases"><div>
+      <h2 class="anchorable mb-1"><a href="#type-aliases" class="anchor" aria-label="Anchor" tabIndex="-1"><svg
+  width="16"
+  height="16"
+  viewBox="0 0 14 14"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g clip-path="url(#clip0_1081_1237)">
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M6.80328 2.8656C6.68736 2.99 6.62425 3.15454 6.62725 3.32456C6.63025 3.49457 6.69913 3.65678 6.81936 3.77702C6.9396 3.89725 7.10181 3.96613 7.27182 3.96913C7.44184 3.97213 7.60638 3.90902 7.73078 3.7931L8.82453 2.69935C8.98712 2.53676 9.18015 2.40778 9.39259 2.31978C9.60503 2.23179 9.83272 2.1865 10.0627 2.1865C10.2926 2.1865 10.5203 2.23179 10.7327 2.31978C10.9452 2.40778 11.1382 2.53676 11.3008 2.69935C11.4634 2.86194 11.5923 3.05497 11.6803 3.2674C11.7683 3.47984 11.8136 3.70753 11.8136 3.93747C11.8136 4.16741 11.7683 4.3951 11.6803 4.60754C11.5923 4.81998 11.4634 5.013 11.3008 5.1756L9.11328 7.3631C8.95075 7.52581 8.75775 7.65488 8.5453 7.74295C8.33285 7.83102 8.10513 7.87635 7.87516 7.87635C7.64518 7.87635 7.41746 7.83102 7.20501 7.74295C6.99256 7.65488 6.79956 7.52581 6.63703 7.3631C6.51263 7.24718 6.34809 7.18407 6.17807 7.18707C6.00806 7.19007 5.84585 7.25894 5.72561 7.37918C5.60538 7.49942 5.5365 7.66163 5.5335 7.83164C5.5305 8.00165 5.59361 8.1662 5.70953 8.2906C5.99391 8.57501 6.33154 8.80062 6.70312 8.95455C7.0747 9.10847 7.47296 9.18769 7.87516 9.18769C8.27736 9.18769 8.67562 9.10847 9.0472 8.95455C9.41878 8.80062 9.7564 8.57501 10.0408 8.2906L12.2283 6.1031C12.8026 5.52874 13.1253 4.74974 13.1253 3.93747C13.1253 3.12521 12.8026 2.34621 12.2283 1.77185C11.6539 1.19749 10.8749 0.874817 10.0627 0.874817C9.25039 0.874817 8.47139 1.19749 7.89703 1.77185L6.80328 2.8656ZM2.69953 11.3006C2.53682 11.1381 2.40774 10.9451 2.31968 10.7326C2.23161 10.5202 2.18628 10.2924 2.18628 10.0625C2.18628 9.8325 2.23161 9.60477 2.31968 9.39233C2.40774 9.17988 2.53682 8.98688 2.69953 8.82435L4.88703 6.63685C5.04956 6.47414 5.24256 6.34506 5.45501 6.25699C5.66746 6.16893 5.89518 6.1236 6.12516 6.1236C6.35513 6.1236 6.58285 6.16893 6.7953 6.25699C7.00775 6.34506 7.20075 6.47414 7.36328 6.63685C7.48768 6.75277 7.65223 6.81588 7.82224 6.81288C7.99225 6.80988 8.15446 6.741 8.2747 6.62077C8.39494 6.50053 8.46381 6.33832 8.46681 6.1683C8.46981 5.99829 8.4067 5.83375 8.29078 5.70935C8.0064 5.42494 7.66878 5.19933 7.2972 5.0454C6.92562 4.89148 6.52736 4.81225 6.12516 4.81225C5.72296 4.81225 5.3247 4.89148 4.95312 5.0454C4.58154 5.19933 4.24391 5.42494 3.95953 5.70935L1.77203 7.89685C1.19767 8.47121 0.875 9.25021 0.875 10.0625C0.875 10.8747 1.19767 11.6537 1.77203 12.2281C2.34639 12.8025 3.12539 13.1251 3.93766 13.1251C4.74992 13.1251 5.52892 12.8025 6.10328 12.2281L7.19703 11.1343C7.31295 11.0099 7.37606 10.8454 7.37306 10.6754C7.37006 10.5054 7.30119 10.3432 7.18095 10.2229C7.06071 10.1027 6.8985 10.0338 6.72849 10.0308C6.55848 10.0278 6.39393 10.0909 6.26953 10.2068L5.17578 11.3006C5.01325 11.4633 4.82025 11.5924 4.6078 11.6805C4.39535 11.7685 4.16763 11.8138 3.93766 11.8138C3.70768 11.8138 3.47996 11.7685 3.26751 11.6805C3.05506 11.5924 2.86206 11.4633 2.69953 11.3006Z"
+      fill="currentColor"
+    />
+  </g>
+  <defs>
+    <clipPath id="clip0_1081_1237">
+      <rect width="14" height="14" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
+</a>
+Type Aliases</h2></div><div class="namespaceSection"><div id="namespace_readers_typelist" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-TypeAlias bg-TypeAlias/15 dark:text-TypeAliasDark dark:bg-TypeAliasDark/15" title="Type Alias">T</div></div>
+<div class="namespaceItemContent">
+		    <a href="..&#x2F;.&#x2F;.&#x2F;~&#x2F;Readers.TypeList.html" title="Readers.TypeList">
+			    <span>Readers.TypeList</span><span> = <span><span class="td-kw">string</span><span class="td-op"> | </span><span class="td-kw">null</span></span></span></a></div>
+    </div></div>
+</section>
+</div>
+</div>
+    </article></main>
+<div class="toc">
+    <div><div class="usageContent">
+    <h3>Usage</h3><div class="markdown"><pre class="highlight"><code class="language-typescript">import { Readers } from &quot;.&quot;;
+</code><button class="copyButton" data-copy="import { Readers } from &quot;.&quot;;
+"><svg
+  class="copy"
+  width="15"
+  height="15"
+  viewBox="0 0 15 15"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <rect x="2" y="2" width="7" height="7" fill="none" />
+  <rect x="6" y="6" width="7" height="7" fill="none" />
+  <path
+    d="M1.55566 2.7C1.55566 2.03726 2.09292 1.5 2.75566 1.5H8.75566C9.41841 1.5 9.95566 2.03726 9.95566 2.7V5.1H12.3557C13.0184 5.1 13.5557 5.63726 13.5557 6.3V12.3C13.5557 12.9627 13.0184 13.5 12.3557 13.5H6.35566C5.69292 13.5 5.15566 12.9627 5.15566 12.3V9.9H2.75566C2.09292 9.9 1.55566 9.36274 1.55566 8.7V2.7ZM6.35566 9.9V12.3H12.3557V6.3H9.95566V8.7C9.95566 9.36274 9.41841 9.9 8.75566 9.9H6.35566ZM8.75566 8.7V2.7H2.75566V8.7H8.75566Z"
+    fill="currentColor"
+  />
+</svg>
+<svg
+  class="check"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  stroke-width="2"
+  stroke="currentColor"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l5 5l10 -10" />
+</svg>
+</button><code></code></pre>
+</div></div><nav class="documentNavigation">
+          <h3>Document Navigation</h3><ul><li><a href="#classes-1" title="Classes">Classes</a></li><li><ul><li><a href="#namespace_readers_arrayreader" title="Readers.ArrayReader">Readers.ArrayReader</a></li><li><a href="#namespace_readers_basereader" title="Readers.BaseReader">Readers.BaseReader</a></li><li><a href="#namespace_readers_bmfontreader" title="Readers.BmFontReader">Readers.BmFontReader</a></li><li><a href="#namespace_readers_booleanreader" title="Readers.BooleanReader">Readers.BooleanReader</a></li><li><a href="#namespace_readers_charreader" title="Readers.CharReader">Readers.CharReader</a></li><li><a href="#namespace_readers_dictionaryreader" title="Readers.DictionaryReader">Readers.DictionaryReader</a></li><li><a href="#namespace_readers_doublereader" title="Readers.DoubleReader">Readers.DoubleReader</a></li><li><a href="#namespace_readers_effectreader" title="Readers.EffectReader">Readers.EffectReader</a></li><li><a href="#namespace_readers_enumreader" title="Readers.EnumReader">Readers.EnumReader</a></li><li><a href="#namespace_readers_int32reader" title="Readers.Int32Reader">Readers.Int32Reader</a></li><li><a href="#namespace_readers_lightweighttexture2dreader" title="Readers.LightweightTexture2DReader">Readers.LightweightTexture2DReader</a></li><li><a href="#namespace_readers_listreader" title="Readers.ListReader">Readers.ListReader</a></li><li><a href="#namespace_readers_nullablereader" title="Readers.NullableReader">Readers.NullableReader</a></li><li><a href="#namespace_readers_pointreader" title="Readers.PointReader">Readers.PointReader</a></li><li><a href="#namespace_readers_rectanglereader" title="Readers.RectangleReader">Readers.RectangleReader</a></li><li><a href="#namespace_readers_reflectivereader" title="Readers.ReflectiveReader">Readers.ReflectiveReader</a></li><li><a href="#namespace_readers_singlereader" title="Readers.SingleReader">Readers.SingleReader</a></li><li><a href="#namespace_readers_spritefontreader" title="Readers.SpriteFontReader">Readers.SpriteFontReader</a></li><li><a href="#namespace_readers_stringreader" title="Readers.StringReader">Readers.StringReader</a></li><li><a href="#namespace_readers_tbinreader" title="Readers.TBinReader">Readers.TBinReader</a></li><li><a href="#namespace_readers_texture2dreader" title="Readers.Texture2DReader">Readers.Texture2DReader</a></li><li><a href="#namespace_readers_uint32reader" title="Readers.UInt32Reader">Readers.UInt32Reader</a></li><li><a href="#namespace_readers_vector2reader" title="Readers.Vector2Reader">Readers.Vector2Reader</a></li><li><a href="#namespace_readers_vector3reader" title="Readers.Vector3Reader">Readers.Vector3Reader</a></li><li><a href="#namespace_readers_vector4reader" title="Readers.Vector4Reader">Readers.Vector4Reader</a></li></ul></li><li><a href="#interfaces-1" title="Interfaces">Interfaces</a></li><li><ul><li><a href="#namespace_readers_basereaderconstructor" title="Readers.BaseReaderConstructor">Readers.BaseReaderConstructor</a></li><li><a href="#namespace_readers_xnbcontentobject" title="Readers.XnbContentObject">Readers.XnbContentObject</a></li><li><a href="#namespace_readers_xnbexport" title="Readers.XnbExport">Readers.XnbExport</a></li></ul></li><li><a href="#type-aliases-1" title="Type Aliases">Type Aliases</a></li><li><ul><li><a href="#namespace_readers_typelist" title="Readers.TypeList">Readers.TypeList</a></li></ul></li></ul></nav></div>
+  </div></div>
+</div>
+</div>
+</body>
+</html>

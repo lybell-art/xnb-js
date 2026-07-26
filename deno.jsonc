@@ -1,0 +1,17 @@
+{
+	"license": "LGPL-3.0-or-later",
+  "tasks": {
+    "pack": "deno pack",
+    "doc": "deno doc --html --name=\"@lijspoop/xnb\" --output=./docs/ ./packages/xnb/src/mod.ts",
+    "test": "deno run -A tests/main.ts"
+  },
+  "workspace": [
+    "packages/**"
+  ],
+	"imports": {
+		"@std/fs": "jsr:@std/fs@^1.0.24",
+		"@std/path": "jsr:@std/path@^1.1.6",
+		"@xmldom/xmldom": "npm:@xmldom/xmldom@^0.9.10",
+		"jimp": "npm:jimp@^1.6.1"
+	}
+}
