@@ -1,4 +1,3 @@
-// lz4/xxh32.ts
 import util from './utils.ts';
 
 const prime1 = 0x9e3779b1;

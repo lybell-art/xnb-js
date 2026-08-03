@@ -1,11 +1,8 @@
 {
   "name": "@lijspoop/xnb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "LGPL-3.0-or-later",
   "exports": "./src/mod.ts",
-  "imports": {
-    "pngjs": "npm:pngjs@^7.0.0"
-  },
   "publish": {
     "include": [
       "src",
@@ -15,5 +12,9 @@
     "exclude": [
       "tests"
     ]
+  },
+  "imports": {
+    "@eemeli/yaml": "jsr:@eemeli/yaml@^2.9.0",
+    "pako": "npm:pako@^3.0.1"
   }
 }

@@ -1,41 +1,43 @@
 {
-  "compilerOptions": {
-    "baseUrl": ".",
-    "outDir": "temp",
-    "sourceMap": false,
-    "target": "es2020",
-    "newLine": "LF",
-    "useDefineForClassFields": false,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "allowJs": false,
-    "strict": true,
-    "noUnusedLocals": true,
-    "experimentalDecorators": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "removeComments": false,
-    "lib": [
-      "ES2020",
-      "deno.ns"
-    ],
-    "types": [
-      "node"
-    ],
-    "rootDir": ".",
-    "isolatedDeclarations": true,
-    "composite": true,
-    "noEmit": true,
-  },
-  "include": [
-    "packages/global.d.ts",
-    "packages/*/src",
-    "scripts/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "packages"
-  ]
+	"compilerOptions": {
+		"baseUrl": ".",
+		"outDir": "temp",
+		"sourceMap": false,
+		"target": "es2020",
+		"newLine": "LF",
+		"useDefineForClassFields": false,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"allowJs": false,
+		"strict": true,
+		"noUnusedLocals": true,
+		"experimentalDecorators": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"skipLibCheck": true,
+		"esModuleInterop": true,
+		"removeComments": false,
+		"lib": [
+			"ES2020",
+			"deno.ns",
+			"deno.unstable",
+			"DOM"
+		],
+		"types": [
+			"node"
+		],
+		"rootDir": ".",
+		"isolatedDeclarations": true,
+		"composite": true,
+		"noEmit": true
+	},
+	"include": [
+		"packages/*/src",
+		"scripts"
+	],
+	"exclude": [
+		"scripts/shims",
+		"demo"
+		// "packages/*/src",
+	]
 }

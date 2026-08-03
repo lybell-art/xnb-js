@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xnb.js Demo - Распаковка XNB файлов</title>
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "@eemeli/yaml": "https://esm.sh/jsr/@eemeli/yaml@2.9.0",
+        "pako": "https://unpkg.com/pako@3.0.1/dist/pako.mjs",
+        "@std/fs": "./xnb.module.js",
+        "@std/fs/exists": "./xnb.module.js",
+        "@std/fs/ensure-dir": "./xnb.module.js",
+        "@std/fs/empty-dir": "./xnb.module.js",
+        "@std/fs/move": "./xnb.module.js",
+        "@std/fs/copy": "./xnb.module.js",
+        "@std/fs/walk": "./xnb.module.js",
+        "@std/fs/expand-glob": "./xnb.module.js",
+        "@std/path": "./xnb.module.js",
+        "@std/path/basename": "./xnb.module.js",
+        "@std/path/dirname": "./xnb.module.js",
+        "@std/path/extname": "./xnb.module.js",
+        "@std/path/join": "./xnb.module.js",
+        "@std/path/resolve": "./xnb.module.js",
+        "@std/path/relative": "./xnb.module.js",
+        "@std/path/glob": "./xnb.module.js",
+        "@std/path/format": "./xnb.module.js",
+        "@std/path/parse": "./xnb.module.js",
+        "@lijspoop/xnb": "./xnb.module.js",
+        "@lijspoop/xnb-utils": "./xnb.module.js",
+        "@lijspoop/xnb-plugin-std": "./xnb.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📦 xnb.js Demo</h1>
+    <p>Распаковка XNB файлов (Stardew Valley, XNA) прямо в браузере</p>
+  </header>
+
+  <main>
+    <!-- Настройки -->
+    <section class="settings-section">
+      <h2>⚙️ Настройки</h2>
+      <div class="settings-grid">
+        <!-- Формат метаданных -->
+        <div class="setting-row">
+          <span class="setting-label">Формат метаданных:</span>
+          <div class="toggle-group">
+            <label class="toggle-option">
+              <input type="radio" name="metaFormat" value="json" checked>
+              JSON
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="metaFormat" value="yaml">
+              YAML
+            </label>
+          </div>
+          <div class="setting-hint">В каком формате сохранять информацию о файле</div>
+        </div>
+
+        <!-- Только содержимое -->
+        <div class="setting-row">
+          <label class="setting-label" for="contentOnly">
+            <input type="checkbox" id="contentOnly" checked>
+            Только содержимое (без метаданных)
+          </label>
+          <div class="setting-hint">Не сохранять JSON/YAML заголовок, только сам файл</div>
+        </div>
+
+        <!-- Сжатие PNG -->
+        <div class="setting-row">
+          <label for="compressionLevel" class="setting-label">
+            Сжатие PNG (pako): <span id="compressionValue">4 (среднее)</span>
+          </label>
+          <input type="range" id="compressionLevel" min="0" max="9" value="4" step="1">
+          <div class="setting-hint">
+            0 — без сжатия (быстро), 9 — максимальное сжатие (медленно)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция загрузки -->
+    <section class="upload-section">
+      <h2>Загрузите .xnb файлы</h2>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-content">
+          <span class="drop-zone-icon">📂</span>
+          <p>Перетащите файлы сюда или нажмите для выбора</p>
+          <p class="drop-zone-hint">Поддерживаются .xnb файлы (Stardew Valley, XNA)</p>
+        </div>
+        <input type="file" id="fileInput" multiple accept=".xnb" hidden>
+      </div>
+    </section>
+
+    <!-- Прогресс -->
+    <section class="progress-section" id="progressSection" style="display: none;">
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText">0 / 0</div>
+    </section>
+
+    <!-- Результаты -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+      <div class="results-header">
+        <h2>Результаты</h2>
+        <div class="results-actions">
+          <button id="downloadAllBtn" class="btn btn-primary" style="display: none;">
+            ⬇️ Скачать всё (ZIP)
+          </button>
+          <button id="clearBtn" class="btn btn-secondary">
+            🗑️ Очистить
+          </button>
+        </div>
+      </div>
+      
+      <!-- Статистика -->
+      <div class="stats" id="stats" style="display: none;">
+        <div class="stat-item">
+          <span class="stat-label">Всего файлов:</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Успешно:</span>
+          <span class="stat-value stat-success" id="statSuccess">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">С ошибками:</span>
+          <span class="stat-value stat-error" id="statError">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Время обработки:</span>
+          <span class="stat-value" id="statTime">0мс</span>
+        </div>
+      </div>
+
+      <!-- Список файлов -->
+      <div class="files-list" id="filesList"></div>
+    </section>
+
+    <!-- Информация о библиотеке -->
+    <section class="info-section">
+      <h2>О библиотеке</h2>
+      <p>
+        <strong>xnb.js</strong> — форк 
+        <a href="https://github.com/lybell-art/xnb-js" target="_blank">lybell-art/xnb-js</a>,
+        полностью переписанный на TypeScript с системой плагинов.
+        Создан с использованием <a href="https://deepseek.com" target="_blank">DeepSeek AI</a>.
+      </p>
+      <ul>
+        <li>📦 Распаковка XNB файлов из Stardew Valley и XNA игр</li>
+        <li>🖼️ Поддержка DXT1/3/5, BGRA5551, несжатых текстур</li>
+        <li>📄 Экспорт в JSON, YAML, PNG, XML</li>
+        <li>🔌 Расширяемая система плагинов</li>
+        <li>⚡ Настраиваемое сжатие изображений с помощью <a href="https://github.com/nodeca/pako" target="_blank">pako</a></li>
+      </ul>
+      <p class="repo-link">
+        <a href="https://github.com/lijspoop/xnb-js" target="_blank">
+          ⭐ GitHub репозиторий
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      xnb.js © 2026 | 
+      <a href="https://github.com/lijspoop/xnb-js" target="_blank">GitHub</a> | 
+      Лицензия: LGPL-3.0-or-later
+    </p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

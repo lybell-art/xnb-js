@@ -72,7 +72,7 @@ export class BufferReader {
         }
     }
 
-    public read(count: number): ArrayBuffer {
+    public read(count: number): ArrayBuffer | Uint8Array {
         const buffer = this._buffer.slice(this._offset, this._offset + count);
         this.seek(count);
         return buffer;
@@ -132,7 +132,7 @@ export class BufferReader {
 
     public readString(count: number = -1): string {
         const chars: number[] = [];
-        const startOffset = this._offset;
+        // const startOffset = this._offset;
         if (count === -1) {
             while (this.peekByte() !== 0x0) {
                 chars.push(this.readByte());
@@ -148,7 +148,7 @@ export class BufferReader {
     public peek(count: number): ArrayBuffer {
         const buffer = this.read(count);
         this.seek(-count);
-        return buffer;
+        return buffer as ArrayBuffer;
     }
 
     public peekByte(): number {

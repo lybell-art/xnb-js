@@ -1,21 +1,36 @@
-@lijspoop/xnb
-------------
+# @lijspoop/xnb
 
-The core of xnb.js.
+Ядро форка: чтение, запись, упаковка и распаковка XNB‑файлов, а также высокоуровневые операции с файловой системой.
 
-### Installation
+Установка:
 
 ```bash
-npm install @lijspoop/xnb
+deno add jsr:@lijspoop/xnb
 ```
 
-### Usage
+Импорт:
 
-```js
-import {setReaders, unpackToXnbData} from "@xnb-js/core";
-import * as Readers from "@xnb-js/readers";
-
-setReaders(Readers);
-
-unpackToXnbData(file);
+```typescript
+import {
+  bufferToXnb,
+  bufferToContents,
+  pack,
+  unpackDir,
+  unpackFile,
+  PluginRegistry,
+  // …
+} from '@lijspoop/xnb';
 ```
+
+Основные возможности:
+
+- Низкоуровневые `BufferReader`/`BufferWriter`, `XnbConverter`.
+- `PluginRegistry` для управления ридерами.
+- Функции `unpackDir`, `unpackFile` для пакетной и одиночной распаковки.
+- Утилиты `pack`, `fileMapper`, `makeHeader` для упаковки.
+
+Примеры использования смотри в основном [README](../../README.md) или [API.md](../../API.md).
+
+---
+
+> Библиотека протестирована только через unpackDir (на примере Yuppie Psycho).

@@ -13,15 +13,14 @@ export interface XnbReaderInfo {
 }
 
 // Данные экспортируемого ресурса
-export interface XnbExport {
+export interface XnbExport<T = unknown> {
   type: string;
-  data: unknown;          // бинарные данные, строка и т.п.
+  data: T;          // бинарные данные, строка и т.п.
   [key: string]: unknown; // дополнительные поля (width, height и пр.)
 }
 
-// Объект контента внутри XnbData (может содержать опциональное поле `export`)
-export interface XnbContentObject {
-  export?: XnbExport;
+export interface XnbContentObject<T = unknown> {
+  export?: XnbExport<T>;
   [key: string]: unknown;
 }
 
@@ -35,7 +34,7 @@ function extensionToDatatype(
   if (customDatatype) return customDatatype;
 
   switch (extension) {
-    case "json":  return "JSON";
+    case "json":  return "json";
     case "yaml": return "yaml";
     case "png":  return "Texture2D";
     case "cso":  return "Effect";
@@ -90,7 +89,7 @@ export class XnbData {
     this.content = content;
   }
 
-  /** Человекочитаемое название целевой платформы */
+  /** Читаемое название целевой платформы */
   get target(): string {
     switch (this.header?.target) {
       case 'w': return "Microsoft Windows";
@@ -102,7 +101,7 @@ export class XnbData {
     }
   }
 
-  /** Человекочитаемая версия формата XNB */
+  /** Читаемая версия формата XNB */
   get formatVersion(): string {
     switch (this.header?.formatVersion) {
       case 0x3: return "XNA Game Studio 3.0";
@@ -124,12 +123,12 @@ export class XnbData {
 
   /**
    * Возвращает тип экспортированного контента (если есть `export`)
-   * или "JSON", если `export` отсутствует.
+   * или "json", если `export` отсутствует.
    */
   get contentType(): string {
     const raw = this.content.export;
     if (raw !== undefined) return raw.type;
-    return "JSON";
+    return "json";
   }
 
   /**

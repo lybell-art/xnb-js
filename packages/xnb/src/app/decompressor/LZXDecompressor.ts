@@ -1,14 +1,14 @@
-import { App } from "../../core.ts";
+import { type BufferReader, BufferWriter } from "@lijspoop/xnb";
 import { Debug, XnbError } from "@lijspoop/xnb-utils";
-import Lzx from "./Lzx.ts";
+import LzxDecoder from "./LzxDecoder.ts";
 
 export class Presser {
-    static decompress(buffer: App.BufferReader, compressedTodo: number, decompressedTodo: number): ArrayBuffer {
+    static decompress(buffer: BufferReader, compressedTodo: number, decompressedTodo: number): ArrayBuffer {
         let pos = 0;
         let block_size: number;
         let frame_size: number;
-        const lzx = new Lzx(16);
-        const decompressed = new App.BufferWriter(decompressedTodo);
+        const lzx = new LzxDecoder(16);
+        const decompressed = new BufferWriter(decompressedTodo);
         let z = 0;
         while (pos < compressedTodo) {
             const flag = buffer.readByte();

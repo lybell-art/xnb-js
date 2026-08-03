@@ -1,0 +1,20 @@
+{
+	"license": "LGPL-3.0-or-later",
+  "tasks": {
+    "pack": "deno pack",
+    "build": "deno run --unstable-bundle -A scripts/build.ts",
+    "build:prod": "deno run --unstable-bundle -A scripts/build.ts --production",
+    "build:watch": "deno run --unstable-bundle -A scripts/build.ts --watch",
+    "serve": "deno run -A scripts/serve.ts",
+    "test": "deno run -A tests/main.ts",
+    "publish": ""
+  },
+  "workspace": [
+    "packages/**"
+  ],
+	"imports": {
+		"@std/fs": "jsr:@std/fs@^1.0.24",
+		"@std/path": "jsr:@std/path@^1.1.6",
+		"@xmldom/xmldom": "npm:@xmldom/xmldom@^0.9.10"
+	}
+}

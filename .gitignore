@@ -10,7 +10,7 @@ temp
 
 dist
 npm
-packed
+packed*
 unpacked
-scripts
 tests
+xnb-plugins

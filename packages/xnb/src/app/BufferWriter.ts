@@ -26,35 +26,31 @@ export class BufferWriter {
 
     public alloc(bytes: number): this {
         if (this._buffer.byteLength <= this.bytePosition + bytes) {
-            const tBuffer = new ArrayBuffer(this._buffer.byteLength + bytes);
-            const tDataView = new DataView(tBuffer);
-            for (let i = 0; i < this._buffer.byteLength; i++) {
-                tDataView.setUint8(i, this._dataView.getUint8(i));
-            }
-            this._buffer = tBuffer;
-            this._dataView = tDataView;
+            const newSize = Math.max(this._buffer.byteLength * 2, this.bytePosition + bytes);
+            const newBuf = new ArrayBuffer(newSize);
+            const newView = new DataView(newBuf);
+            new Uint8Array(newBuf).set(new Uint8Array(this._buffer));
+            this._buffer = newBuf;
+            this._dataView = newView;
         }
         return this;
     }
 
     public concat(buffer: ArrayBuffer | Uint8Array): void {
-        const targetBufferView = new Uint8Array(buffer);
-        const newPosition = this.bytePosition + targetBufferView.length;
-        this.alloc(targetBufferView.length);
-        for (let i = this.bytePosition; i < newPosition; i++) {
-            this._dataView.setUint8(i, targetBufferView[i - this.bytePosition]);
-        }
+        const src = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+        const newPosition = this.bytePosition + src.length;
+        this.alloc(src.length);
+        // быстрое копирование
+        new Uint8Array(this._buffer).set(src, this.bytePosition);
         this.bytePosition = newPosition;
         this.trim();
     }
 
     public write(bytes: ArrayLike<number> | ArrayBuffer): void {
-        const targetBufferView = new Uint8Array(bytes);
-        const newPosition = this.bytePosition + targetBufferView.length;
-        this.alloc(targetBufferView.length);
-        for (let i = this.bytePosition; i < newPosition; i++) {
-            this._dataView.setUint8(i, targetBufferView[i - this.bytePosition]);
-        }
+        const src = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : new Uint8Array(bytes as ArrayLike<number>);
+        const newPosition = this.bytePosition + src.length;
+        this.alloc(src.length);
+        new Uint8Array(this._buffer).set(src, this.bytePosition);
         this.bytePosition = newPosition;
     }
 
