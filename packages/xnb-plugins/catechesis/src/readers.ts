@@ -1,0 +1,13 @@
+export { Int32Reader, SingleReader, StringReader, VideoReader, Texture2DReader, EffectReader } from "@lijspoop/xnb-plugin-std";
+
+import { ConfigReader } from "./readers/ConfigReader.ts";
+import { FntContentReader } from "./readers/FntContentReader.ts";
+import { PngReader } from "./readers/PngReader.ts";
+import { XmlContentReader } from "./readers/XmlContentReader.ts";
+
+export default {
+  "Config": ConfigReader,
+  "FntContent": FntContentReader,
+  "Png": PngReader,
+  "XmlContent": XmlContentReader,
+};

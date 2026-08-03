@@ -1,0 +1,17 @@
+{
+  "name": "@lijspoop/xnb-plugin-yuppie-psycho",
+  "version": "0.2.0",
+	"license": "LGPL-3.0-or-later",
+  "exports": "./src/mod.ts",
+  "imports": {
+		"@xmldom/xmldom": "npm:@xmldom/xmldom@^0.9.10"
+  },
+  "publish": {
+    "include": [
+      "src",
+      "src/types",
+      "LICENSE",
+      "README.md"
+    ]
+  }
+}
