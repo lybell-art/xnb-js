@@ -1,5 +1,4 @@
-import type { ReaderDefinitionBase } from '@lijspoop/xnb';
-import { XnbContentObject } from '@lijspoop/xnb';
+import type { ReaderDefinitionBase, XnbContentObject } from '@lijspoop/xnb';
 
 export const TBinReader = {
 	type: 'TBin',

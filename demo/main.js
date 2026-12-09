@@ -1,5 +1,5 @@
 console.info('🔍 Starting xnb.js Demo...');
-console.debug('📍 Current URL:', window.location.href);
+console.debug('📍 Current URL:', globalThis.location.href);
 console.debug('📦 Importing xnb.module.js...');
 
 import xnb from '@lijspoop/xnb';

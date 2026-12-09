@@ -1,4 +1,4 @@
-import { Debug, UTF8Length, XnbError } from '@lijspoop/xnb-utils';
+import { Debug, XnbError } from '@lijspoop/xnb-utils';
 import type { BufferReader, BufferWriter, ReaderResolver } from './index.ts';
 
 import StdPlugin from '@lijspoop/xnb-plugin-std';
