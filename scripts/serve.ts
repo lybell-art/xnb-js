@@ -118,7 +118,7 @@ function serveFile(filePath: string, stat: Deno.FileInfo): Response {
 
 console.log(`\n🚀 http://localhost:${PORT}/\n`);
 
-Deno.serve({ port: PORT }, async (req) => {
+Deno.serve({ port: PORT }, (req) => {
 	if (req.method === 'OPTIONS') {
 		return new Response(null, {
 			headers: {

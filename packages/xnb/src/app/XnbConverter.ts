@@ -58,6 +58,7 @@ export class XnbConverter {
 	}
 
 	/** Асинхронная загрузка XNB (поддерживает асинхронные ридеры) */
+	// deno-lint-ignore require-await -- async-обёртка для единого API с sync-версией
 	async loadAsync(arrayBuffer: ArrayBuffer): Promise<XnbData> {
 		return this._loadInternal(arrayBuffer, true) as Promise<XnbData>;
 	}

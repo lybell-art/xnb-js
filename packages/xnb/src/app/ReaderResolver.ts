@@ -29,6 +29,7 @@ export class ReaderResolver {
 	}
 
 	/** Асинхронное чтение (поддерживает Promise). */
+	// deno-lint-ignore require-await -- async-обёртка для единого API с sync-версией
 	async readAsync<T>(buffer: BufferReader): Promise<T> {
 		const index = buffer.read7BitNumber() - 1;
 		const entry = this.entries[index];
