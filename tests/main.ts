@@ -1,4 +1,5 @@
 import {
+	BufferReader,
 	bufferToContent,
 	bufferToXnb,
 	fileMapper,
@@ -6,10 +7,13 @@ import {
 	unpackToXnbData,
 	XnbData,
 } from '../packages/xnb/src/mod.ts';
+
 import {
 	extractFileName,
 	makeHeader,
 } from '../packages/xnb/src/files/index.ts';
+
+import { Texture2DReader } from '../packages/xnb-plugins/std/src/readers/Texture2DReader.ts';
 
 // ---------- мини-раннер ----------
 
@@ -22,7 +26,21 @@ function assert(cond: unknown, msg = 'assertion failed'): asserts cond {
 }
 
 function assertEquals(actual: unknown, expected: unknown, msg?: string) {
-	if (actual !== expected) {
+	const eq = (a: unknown, b: unknown): boolean => {
+		if (Object.is(a, b)) return true;
+		if (Array.isArray(a) && Array.isArray(b)) {
+			return a.length === b.length && a.every((v, i) => eq(v, b[i]));
+		}
+		if (
+			a instanceof Uint8Array && b instanceof Uint8Array ||
+			ArrayBuffer.isView(a) && ArrayBuffer.isView(b)
+		) {
+			const x = a as Uint8Array, y = b as Uint8Array;
+			return x.length === y.length && x.every((v, i) => v === y[i]);
+		}
+		return false;
+	};
+	if (!eq(actual, expected)) {
 		throw new Error(
 			msg ??
 				`expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`,
@@ -159,6 +177,57 @@ test('round-trip: unpackToXnbData принимает Uint8Array', async () => {
 		`unpackToXnbData вернул ошибку: ${result}`,
 	);
 	assertEquals(result.header.formatVersion, 5);
+});
+
+// ---------- Texture2DReader ----------
+
+// Собирает тело текстуры format=0 (RGBA, без сжатия) для Texture2DReader.read
+function makeTextureBuffer(
+	width: number,
+	height: number,
+	pixels: Uint8Array,
+): BufferReader {
+	const buf = new ArrayBuffer(20 + pixels.length);
+	const view = new DataView(buf);
+	view.setInt32(0, 0, true); // format = 0 (Color)
+	view.setUint32(4, width, true);
+	view.setUint32(8, height, true);
+	view.setUint32(12, 1, true); // mipCount
+	view.setUint32(16, pixels.length, true); // dataSize
+	new Uint8Array(buf, 20).set(pixels);
+	return new BufferReader(buf);
+}
+
+test('Texture2DReader: прозрачный пиксель с мусором в RGB обнуляется', () => {
+	// пиксель с alpha=0, но ненулевым RGB — мусор, который иногда
+	// остаётся в данных после PNG-оптимизаторов
+	const reader = makeTextureBuffer(1, 1, new Uint8Array([128, 64, 200, 0]));
+	const result = Texture2DReader.read(reader);
+
+	assertEquals(
+		Array.from(result.export.data),
+		[0, 0, 0, 0],
+		'RGB прозрачного пикселя должен обнуляться',
+	);
+});
+
+test('Texture2DReader: premultiplied alpha конвертируется в straight', () => {
+	// premultiplied: rgb=128 при alpha=128 → straight: rgb≈255
+	const reader = makeTextureBuffer(1, 1, new Uint8Array([128, 128, 128, 128]));
+	const result = Texture2DReader.read(reader);
+	const [r, g, b, a] = result.export.data;
+
+	assertEquals(a, 128);
+	assert(
+		r === 255 && g === 255 && b === 255,
+		`ожидался rgb=255, получено ${r},${g},${b}`,
+	);
+});
+
+test('Texture2DReader: непрозрачный пиксель не изменяется', () => {
+	const reader = makeTextureBuffer(1, 1, new Uint8Array([10, 20, 30, 255]));
+	const result = Texture2DReader.read(reader);
+	assertEquals(Array.from(result.export.data), [10, 20, 30, 255]);
 });
 
 // ---------- запуск ----------
