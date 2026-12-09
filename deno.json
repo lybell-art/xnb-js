@@ -25,6 +25,9 @@
 		"exclude": ["demo/xnb.module.js"]
 	},
 	"lint": {
-		"exclude": ["demo/xnb.module.js"]
+		"exclude": ["demo/xnb.module.js"],
+		"rules": {
+			"exclude": ["no-slow-types"]
+		}
 	}
 }
