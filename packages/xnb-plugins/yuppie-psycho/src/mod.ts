@@ -1,5 +1,5 @@
-import readers from "./readers.ts";
+import readers from './readers.ts';
 
 export { readers };
 
-export default { readers }
+export default { readers };

@@ -1,5 +1,4 @@
-@lijspoop/xnb-plugin-yuppie-psycho
-----------------------------------
+## @lijspoop/xnb-plugin-yuppie-psycho
 
 The xnb reader plugin for Yuppie Psycho.
 
@@ -12,8 +11,8 @@ npm install @lijspoop/xnb-plugin-yuppie-psycho
 ### Usage
 
 ```js
-import xnb from "@lijspoop/xnb";
-import { readers } from "@lijspoop/xnb-plugin-yuppie-psycho";
+import xnb from '@lijspoop/xnb';
+import { readers } from '@lijspoop/xnb-plugin-yuppie-psycho';
 
 xnb.setReaders(readers);
 

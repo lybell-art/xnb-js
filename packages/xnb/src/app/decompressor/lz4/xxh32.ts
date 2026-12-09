@@ -7,74 +7,93 @@ const prime4 = 0x27d4eb2f;
 const prime5 = 0x165667b1;
 
 function rotl32(x: number, r: number): number {
-    x = x | 0;
-    r = r | 0;
-    return (x >>> (32 - r | 0) | x << r) >>> 0;
+	x = x | 0;
+	r = r | 0;
+	return (x >>> (32 - r | 0) | x << r) >>> 0;
 }
 
 function rotmul32(h: number, r: number, m: number): number {
-    h = h | 0;
-    r = r | 0;
-    m = m | 0;
-    return util.imul((h >>> (32 - r | 0) | h << r), m) | 0;
+	h = h | 0;
+	r = r | 0;
+	m = m | 0;
+	return util.imul(h >>> (32 - r | 0) | h << r, m) | 0;
 }
 
 function shiftxor32(h: number, s: number): number {
-    h = h | 0;
-    s = s | 0;
-    return (h >>> s ^ h) >>> 0;
+	h = h | 0;
+	s = s | 0;
+	return (h >>> s ^ h) >>> 0;
 }
 
-function xxhapply(h: number, src: number, m0: number, s: number, m1: number): number {
-    return rotmul32(util.imul(src, m0) + h, s, m1);
+function xxhapply(
+	h: number,
+	src: number,
+	m0: number,
+	s: number,
+	m1: number,
+): number {
+	return rotmul32(util.imul(src, m0) + h, s, m1);
 }
 
 function xxh1(h: number, src: Uint8Array, index: number): number {
-    return rotmul32((h + util.imul(src[index], prime5)), 11, prime1);
+	return rotmul32(h + util.imul(src[index], prime5), 11, prime1);
 }
 
 function xxh4(h: number, src: Uint8Array, index: number): number {
-    return xxhapply(h, util.readU32(src, index), prime3, 17, prime4);
+	return xxhapply(h, util.readU32(src, index), prime3, 17, prime4);
 }
 
 function xxh16(h: number[], src: Uint8Array, index: number): number[] {
-    return [
-        xxhapply(h[0], util.readU32(src, index + 0), prime2, 13, prime1),
-        xxhapply(h[1], util.readU32(src, index + 4), prime2, 13, prime1),
-        xxhapply(h[2], util.readU32(src, index + 8), prime2, 13, prime1),
-        xxhapply(h[3], util.readU32(src, index + 12), prime2, 13, prime1)
-    ];
+	return [
+		xxhapply(h[0], util.readU32(src, index + 0), prime2, 13, prime1),
+		xxhapply(h[1], util.readU32(src, index + 4), prime2, 13, prime1),
+		xxhapply(h[2], util.readU32(src, index + 8), prime2, 13, prime1),
+		xxhapply(h[3], util.readU32(src, index + 12), prime2, 13, prime1),
+	];
 }
 
-export default function xxh32(seed: number, src: Uint8Array, index: number, len: number): number {
-    let h: number | number[];
-    const l = len;
-    if (len >= 16) {
-        h = [
-            seed + prime1 + prime2,
-            seed + prime2,
-            seed,
-            seed - prime1
-        ];
-        while (len >= 16) {
-            h = xxh16(h as number[], src, index);
-            index += 16;
-            len -= 16;
-        }
-        h = (rotl32((h as number[])[0], 1) + rotl32((h as number[])[1], 7) + rotl32((h as number[])[2], 12) + rotl32((h as number[])[3], 18) + l) >>> 0;
-    } else {
-        h = (seed + prime5 + len) >>> 0;
-    }
-    while (len >= 4) {
-        h = xxh4(h as number, src, index);
-        index += 4;
-        len -= 4;
-    }
-    while (len > 0) {
-        h = xxh1(h as number, src, index);
-        index++;
-        len--;
-    }
-    h = shiftxor32(util.imul(shiftxor32(util.imul(shiftxor32(h as number, 15), prime2), 13), prime3), 16);
-    return h >>> 0;
+export default function xxh32(
+	seed: number,
+	src: Uint8Array,
+	index: number,
+	len: number,
+): number {
+	let h: number | number[];
+	const l = len;
+	if (len >= 16) {
+		h = [
+			seed + prime1 + prime2,
+			seed + prime2,
+			seed,
+			seed - prime1,
+		];
+		while (len >= 16) {
+			h = xxh16(h as number[], src, index);
+			index += 16;
+			len -= 16;
+		}
+		h = (rotl32((h as number[])[0], 1) + rotl32((h as number[])[1], 7) +
+			rotl32((h as number[])[2], 12) + rotl32((h as number[])[3], 18) + l) >>>
+			0;
+	} else {
+		h = (seed + prime5 + len) >>> 0;
+	}
+	while (len >= 4) {
+		h = xxh4(h as number, src, index);
+		index += 4;
+		len -= 4;
+	}
+	while (len > 0) {
+		h = xxh1(h as number, src, index);
+		index++;
+		len--;
+	}
+	h = shiftxor32(
+		util.imul(
+			shiftxor32(util.imul(shiftxor32(h as number, 15), prime2), 13),
+			prime3,
+		),
+		16,
+	);
+	return h >>> 0;
 }

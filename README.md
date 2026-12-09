@@ -18,20 +18,20 @@
 ## Быстрый старт
 
 ```typescript
-import { unpackDir } from "@lijspoop/xnb";
+import { unpackDir } from '@lijspoop/xnb';
 
 // Распаковать все .xnb файлы из папки Content в ./unpacked
-await unpackDir("./Content", {
-  output: "./unpacked",
-  logLevel: "info", // видеть прогресс
+await unpackDir('./Content', {
+	output: './unpacked',
+	logLevel: 'info', // видеть прогресс
 });
 ```
 
 Для одного файла:
 
 ```typescript
-import { unpackFile } from "@lijspoop/xnb";
-await unpackFile("./Content/example.xnb", { output: "./out" });
+import { unpackFile } from '@lijspoop/xnb';
+await unpackFile('./Content/example.xnb', { output: './out' });
 ```
 
 Подробный API описан в [API.md](./API.md).

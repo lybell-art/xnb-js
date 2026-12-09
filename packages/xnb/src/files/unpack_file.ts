@@ -1,297 +1,311 @@
-import { existsSync } from "@std/fs/exists";
-import * as path from "@std/path";
-import xnb, { type PluginDefinition, registerPluginsSync } from "@lijspoop/xnb";
+import { existsSync } from '@std/fs/exists';
+import * as path from '@std/path';
+import xnb, { type PluginDefinition, registerPluginsSync } from '@lijspoop/xnb';
 import type {
-  UnpackFileOptions,
-  UnpackFileDataOptions,
-  UnpackFileDataResult,
-  FileData,
-} from "./types.ts";
-import { getXnbType, extractFileName } from "./utils.ts";
-import { Logger } from "@lijspoop/xnb-utils";
+	FileData,
+	UnpackFileDataOptions,
+	UnpackFileDataResult,
+	UnpackFileOptions,
+} from './types.ts';
+import { extractFileName, getXnbType } from './utils.ts';
+import { Logger } from '@lijspoop/xnb-utils';
 
 export async function unpackFileData(
-  data: Uint8Array<ArrayBuffer>,
-  options?: UnpackFileDataOptions,
+	data: Uint8Array<ArrayBuffer>,
+	options?: UnpackFileDataOptions,
 ): Promise<UnpackFileDataResult | undefined> {
-  const rawBuffer = data.buffer.slice(
-    data.byteOffset,
-    data.byteOffset + data.byteLength,
-  ) as ArrayBuffer;
+	const rawBuffer = data.buffer.slice(
+		data.byteOffset,
+		data.byteOffset + data.byteLength,
+	) as ArrayBuffer;
 
-  const header = new TextDecoder().decode(new Uint8Array(rawBuffer, 0, 4));
-  if (!header.startsWith("XNB")) {
-    throw new Error("Неверная сигнатура XNB");
-  }
-  
-  if (options?.plugins && options.plugins.length > 0) {
-    await xnb.registerPlugins(options.plugins);
-  }
+	const header = new TextDecoder().decode(new Uint8Array(rawBuffer, 0, 4));
+	if (!header.startsWith('XNB')) {
+		throw new Error('Неверная сигнатура XNB');
+	}
 
-  const tParseStart = performance.now();
-  const xnbData = xnb.bufferToXnb(rawBuffer);
-  const tParse = performance.now() - tParseStart;
+	if (options?.plugins && options.plugins.length > 0) {
+		await xnb.registerPlugins(options.plugins);
+	}
 
-  const detectedType = getXnbType(xnbData);
-  if (options?.types && detectedType && !options.types.includes(detectedType)) {
-    return undefined;
-  }
+	const tParseStart = performance.now();
+	const xnbData = xnb.bufferToXnb(rawBuffer);
+	const tParse = performance.now() - tParseStart;
 
-  const tConvertStart = performance.now();
-  const blobs = xnb.xnbDataToBlobData(xnbData, {
-    json: true,
-    pako: options?.pako,
-  });
-  const tConvert = performance.now() - tConvertStart;
+	const detectedType = getXnbType(xnbData);
+	if (options?.types && detectedType && !options.types.includes(detectedType)) {
+		return undefined;
+	}
 
-  const file = blobs[0];
-  if (!file) {
-    throw new Error("Не удалось извлечь данные");
-  }
+	const tConvertStart = performance.now();
+	const blobs = xnb.xnbDataToBlobData(xnbData, {
+		json: true,
+		pako: options?.pako,
+	});
+	const tConvert = performance.now() - tConvertStart;
 
-  let rawContent: Uint8Array;
-  if (file.data instanceof Uint8Array) {
-    rawContent = file.data;
-  } else if (file.data instanceof ArrayBuffer) {
-    rawContent = new Uint8Array(file.data);
-  } else if (typeof Blob !== "undefined" && file.data instanceof Blob) {
-    rawContent = new Uint8Array(await file.data.arrayBuffer());
-  } else if (typeof file.data === "string") {
-    rawContent = new TextEncoder().encode(file.data);
-  } else {
-    throw new Error("Неподдерживаемый тип данных для rawContent");
-  }
+	const file = blobs[0];
+	if (!file) {
+		throw new Error('Не удалось извлечь данные');
+	}
 
-  return {
-    type: file.extension,
-    content: file.data,
-    rawContent,
-    timings: {
-      parse: tParse,
-      convert: tConvert,
-      total: tParse + tConvert,
-    },
-  };
+	let rawContent: Uint8Array;
+	if (file.data instanceof Uint8Array) {
+		rawContent = file.data;
+	} else if (file.data instanceof ArrayBuffer) {
+		rawContent = new Uint8Array(file.data);
+	} else if (typeof Blob !== 'undefined' && file.data instanceof Blob) {
+		rawContent = new Uint8Array(await file.data.arrayBuffer());
+	} else if (typeof file.data === 'string') {
+		rawContent = new TextEncoder().encode(file.data);
+	} else {
+		throw new Error('Неподдерживаемый тип данных для rawContent');
+	}
+
+	return {
+		type: file.extension,
+		content: file.data,
+		rawContent,
+		timings: {
+			parse: tParse,
+			convert: tConvert,
+			total: tParse + tConvert,
+		},
+	};
 }
 
 export function unpackFileDataSync(
-  data: Uint8Array<ArrayBuffer>,
-  options?: UnpackFileDataOptions,
+	data: Uint8Array<ArrayBuffer>,
+	options?: UnpackFileDataOptions,
 ): UnpackFileDataResult | undefined {
-  const rawBuffer = data.buffer.slice(
-    data.byteOffset,
-    data.byteOffset + data.byteLength,
-  ) as ArrayBuffer;
+	const rawBuffer = data.buffer.slice(
+		data.byteOffset,
+		data.byteOffset + data.byteLength,
+	) as ArrayBuffer;
 
-  const header = new TextDecoder().decode(new Uint8Array(rawBuffer, 0, 4));
-  if (!header.startsWith("XNB")) {
-    throw new Error("Неверная сигнатура XNB");
-  }
+	const header = new TextDecoder().decode(new Uint8Array(rawBuffer, 0, 4));
+	if (!header.startsWith('XNB')) {
+		throw new Error('Неверная сигнатура XNB');
+	}
 
-  if (options?.plugins && options.plugins.length > 0) {
-    registerPluginsSync(options.plugins as PluginDefinition[]);
-  }
+	if (options?.plugins && options.plugins.length > 0) {
+		registerPluginsSync(options.plugins as PluginDefinition[]);
+	}
 
-  const tParseStart = performance.now();
-  const xnbData = xnb.bufferToXnb(rawBuffer);
-  const tParse = performance.now() - tParseStart;
+	const tParseStart = performance.now();
+	const xnbData = xnb.bufferToXnb(rawBuffer);
+	const tParse = performance.now() - tParseStart;
 
-  const detectedType = getXnbType(xnbData);
-  if (options?.types && detectedType && !options.types.includes(detectedType)) {
-    return undefined;
-  }
+	const detectedType = getXnbType(xnbData);
+	if (options?.types && detectedType && !options.types.includes(detectedType)) {
+		return undefined;
+	}
 
-  const tConvertStart = performance.now();
-  const blobs = xnb.xnbDataToBlobData(xnbData, {
-    json: true,
-    pako: options?.pako,
-  });
-  const tConvert = performance.now() - tConvertStart;
+	const tConvertStart = performance.now();
+	const blobs = xnb.xnbDataToBlobData(xnbData, {
+		json: true,
+		pako: options?.pako,
+	});
+	const tConvert = performance.now() - tConvertStart;
 
-  const file = blobs[0];
-  if (!file) {
-    throw new Error("Не удалось извлечь данные");
-  }
+	const file = blobs[0];
+	if (!file) {
+		throw new Error('Не удалось извлечь данные');
+	}
 
-  let rawContent: Uint8Array;
-  if (file.data instanceof Uint8Array) {
-    rawContent = file.data;
-  } else if (file.data instanceof ArrayBuffer) {
-    rawContent = new Uint8Array(file.data);
-  } else {
-    throw new Error("Синхронная распаковка не поддерживает Blob или строку");
-  }
+	let rawContent: Uint8Array;
+	if (file.data instanceof Uint8Array) {
+		rawContent = file.data;
+	} else if (file.data instanceof ArrayBuffer) {
+		rawContent = new Uint8Array(file.data);
+	} else {
+		throw new Error('Синхронная распаковка не поддерживает Blob или строку');
+	}
 
-  return {
-    type: file.extension,
-    content: file.data,
-    rawContent,
-    timings: {
-      parse: tParse,
-      convert: tConvert,
-      total: tParse + tConvert,
-    },
-  };
+	return {
+		type: file.extension,
+		content: file.data,
+		rawContent,
+		timings: {
+			parse: tParse,
+			convert: tConvert,
+			total: tParse + tConvert,
+		},
+	};
 }
 
 export async function unpackFile(
-  filePath: string,
-  options?: UnpackFileOptions,
-): Promise<(FileData<unknown> & { timings: { read: number; parse: number; convert: number; total: number } }) | undefined> {
-  const log = new Logger(options?.logLevel ?? "silent");
-  const rawData = (options as any)?._rawData as Uint8Array<ArrayBuffer> | undefined;
+	filePath: string,
+	options?: UnpackFileOptions,
+): Promise<
+	(FileData<unknown> & {
+		timings: { read: number; parse: number; convert: number; total: number };
+	}) | undefined
+> {
+	const log = new Logger(options?.logLevel ?? 'silent');
+	const rawData = (options as any)?._rawData as
+		| Uint8Array<ArrayBuffer>
+		| undefined;
 
-  let readTime: number;
-  let data: Uint8Array<ArrayBuffer>;
-  try {
-    if (rawData) {
-      data = rawData;
-      readTime = 0;
-    } else {
-      const tRead = performance.now();
-      data = await Deno.readFile(filePath);
-      readTime = performance.now() - tRead;
-    }
-  } catch (err) {
-    log.error(`Ошибка чтения ${filePath}:`, err);
-    return undefined;
-  }
+	let readTime: number;
+	let data: Uint8Array<ArrayBuffer>;
+	try {
+		if (rawData) {
+			data = rawData;
+			readTime = 0;
+		} else {
+			const tRead = performance.now();
+			data = await Deno.readFile(filePath);
+			readTime = performance.now() - tRead;
+		}
+	} catch (err) {
+		log.error(`Ошибка чтения ${filePath}:`, err);
+		return undefined;
+	}
 
-  let parsed: UnpackFileDataResult | undefined;
-  try {
-    parsed = await unpackFileData(data, options);
-  } catch (err) {
-    log.error(`Ошибка парсинга ${filePath}:`, err);
-    return undefined;
-  }
+	let parsed: UnpackFileDataResult | undefined;
+	try {
+		parsed = await unpackFileData(data, options);
+	} catch (err) {
+		log.error(`Ошибка парсинга ${filePath}:`, err);
+		return undefined;
+	}
 
-  if (!parsed) return undefined;
+	if (!parsed) return undefined;
 
-  const timings = {
-    read: readTime,
-    parse: parsed.timings.parse,
-    convert: parsed.timings.convert,
-    total: readTime + parsed.timings.parse + parsed.timings.convert,
-  };
+	const timings = {
+		read: readTime,
+		parse: parsed.timings.parse,
+		convert: parsed.timings.convert,
+		total: readTime + parsed.timings.parse + parsed.timings.convert,
+	};
 
-  const baseName =  path.basename(extractFileName(filePath)[0]);
-  
-  const outName = (options?.filename ?? baseName) + "." + parsed.type;
-  let outDir: string;
-  if (options?.output) {
-    outDir = options.output;
-  } else if (options?.outputRelative) {
-    outDir = path.join(path.dirname(filePath), 'unpacked');
-  } else {
-    outDir = path.dirname(filePath);
-  }
+	const baseName = path.basename(extractFileName(filePath)[0]);
 
-  const outPath = path.resolve(outDir, outName);
+	const outName = (options?.filename ?? baseName) + '.' + parsed.type;
+	let outDir: string;
+	if (options?.output) {
+		outDir = options.output;
+	} else if (options?.outputRelative) {
+		outDir = path.join(path.dirname(filePath), 'unpacked');
+	} else {
+		outDir = path.dirname(filePath);
+	}
 
-  const outputMode = options?.outputMode ?? "disk";
+	const outPath = path.resolve(outDir, outName);
 
-  if (outputMode === "disk" && (options?.outputRelative || options?.output)) {
-    if (!options?.overwrite && existsSync(outPath)) {
-      log.info(`⏭️ Пропущен (уже существует): ${outPath}`);
-      return undefined;
-    }
-    try {
-      await Deno.mkdir(path.dirname(outPath), { recursive: true });
-      await Deno.writeFile(outPath, parsed.rawContent);
-      log.info(`✅ Сохранено: ${outPath} (${parsed.rawContent.length} байт)`);
-    } catch (err) {
-      log.error(`Ошибка сохранения ${outPath}:`, err);
-      return undefined;
-    }
-  } else if (outputMode === "memory" || !options?.output) {
-    log.info(`✅ Распаковано (memory): ${outPath}`);
-  }
+	const outputMode = options?.outputMode ?? 'disk';
 
-  return {
-    path: outPath,
-    type: parsed.type,
-    content: parsed.content,
-    rawContent: parsed.rawContent,
-    timings,
-  };
+	if (outputMode === 'disk' && (options?.outputRelative || options?.output)) {
+		if (!options?.overwrite && existsSync(outPath)) {
+			log.info(`⏭️ Пропущен (уже существует): ${outPath}`);
+			return undefined;
+		}
+		try {
+			await Deno.mkdir(path.dirname(outPath), { recursive: true });
+			await Deno.writeFile(outPath, parsed.rawContent);
+			log.info(`✅ Сохранено: ${outPath} (${parsed.rawContent.length} байт)`);
+		} catch (err) {
+			log.error(`Ошибка сохранения ${outPath}:`, err);
+			return undefined;
+		}
+	} else if (outputMode === 'memory' || !options?.output) {
+		log.info(`✅ Распаковано (memory): ${outPath}`);
+	}
+
+	return {
+		path: outPath,
+		type: parsed.type,
+		content: parsed.content,
+		rawContent: parsed.rawContent,
+		timings,
+	};
 }
 
 export function unpackFileSync(
-  filePath: string,
-  options?: UnpackFileOptions,
-): (FileData<unknown> & { timings: { read: number; parse: number; convert: number; total: number } }) | undefined {
-  const log = new Logger(options?.logLevel ?? "silent");
-  const rawData = (options as any)?._rawData as Uint8Array<ArrayBuffer> | undefined;
+	filePath: string,
+	options?: UnpackFileOptions,
+):
+	| (FileData<unknown> & {
+		timings: { read: number; parse: number; convert: number; total: number };
+	})
+	| undefined {
+	const log = new Logger(options?.logLevel ?? 'silent');
+	const rawData = (options as any)?._rawData as
+		| Uint8Array<ArrayBuffer>
+		| undefined;
 
-  let readTime: number;
-  let data: Uint8Array<ArrayBuffer>;
-  try {
-    if (rawData) {
-      data = rawData;
-      readTime = 0;
-    } else {
-      const tRead = performance.now();
-      data = Deno.readFileSync(filePath);
-      readTime = performance.now() - tRead;
-    }
-  } catch (err) {
-    log.error(`Ошибка чтения ${filePath}:`, err);
-    return undefined;
-  }
+	let readTime: number;
+	let data: Uint8Array<ArrayBuffer>;
+	try {
+		if (rawData) {
+			data = rawData;
+			readTime = 0;
+		} else {
+			const tRead = performance.now();
+			data = Deno.readFileSync(filePath);
+			readTime = performance.now() - tRead;
+		}
+	} catch (err) {
+		log.error(`Ошибка чтения ${filePath}:`, err);
+		return undefined;
+	}
 
-  let parsed: UnpackFileDataResult | undefined;
-  try {
-    parsed = unpackFileDataSync(data, options);
-  } catch (err) {
-    log.error(`Ошибка парсинга ${filePath}:`, err);
-    return undefined;
-  }
+	let parsed: UnpackFileDataResult | undefined;
+	try {
+		parsed = unpackFileDataSync(data, options);
+	} catch (err) {
+		log.error(`Ошибка парсинга ${filePath}:`, err);
+		return undefined;
+	}
 
-  if (!parsed) return undefined;
+	if (!parsed) return undefined;
 
-  const timings = {
-    read: readTime,
-    parse: parsed.timings.parse,
-    convert: parsed.timings.convert,
-    total: readTime + parsed.timings.parse + parsed.timings.convert,
-  };
+	const timings = {
+		read: readTime,
+		parse: parsed.timings.parse,
+		convert: parsed.timings.convert,
+		total: readTime + parsed.timings.parse + parsed.timings.convert,
+	};
 
-  const baseName = path.basename(extractFileName(filePath)[0]);
-  const outName = (options?.filename ?? baseName) + "." + parsed.type;
-  let outDir: string;
-  if (options?.output) {
-    outDir = options.output;
-  } else if (options?.outputRelative) {
-    outDir = path.join(path.dirname(filePath), 'unpacked');
-  } else {
-    outDir = path.dirname(filePath);
-  }
-  const outPath = path.resolve(outDir, outName);
+	const baseName = path.basename(extractFileName(filePath)[0]);
+	const outName = (options?.filename ?? baseName) + '.' + parsed.type;
+	let outDir: string;
+	if (options?.output) {
+		outDir = options.output;
+	} else if (options?.outputRelative) {
+		outDir = path.join(path.dirname(filePath), 'unpacked');
+	} else {
+		outDir = path.dirname(filePath);
+	}
+	const outPath = path.resolve(outDir, outName);
 
-  const outputMode = options?.outputMode ?? "disk";
+	const outputMode = options?.outputMode ?? 'disk';
 
-  if ((options?.outputRelative || options?.output) && outputMode === "disk") {
-    if (!options?.overwrite && existsSync(outPath)) {
-      log.info(`⏭️ Пропущен (уже существует): ${outPath}`);
-      return undefined;
-    }
-    try {
-      Deno.mkdirSync(path.dirname(outPath), { recursive: true });
-      Deno.writeFileSync(outPath, parsed.rawContent);
-      log.info(`✅ Сохранено: ${outPath} (${parsed.rawContent.length} байт)`);
-    } catch (err) {
-      log.error(`Ошибка сохранения ${outPath}:`, err);
-      return undefined;
-    }
-  } else if (outputMode === "memory" || (!options?.output && !options?.outputRelative)) {
-    log.info(`✅ Распаковано (memory): ${outPath}`);
-  }
+	if ((options?.outputRelative || options?.output) && outputMode === 'disk') {
+		if (!options?.overwrite && existsSync(outPath)) {
+			log.info(`⏭️ Пропущен (уже существует): ${outPath}`);
+			return undefined;
+		}
+		try {
+			Deno.mkdirSync(path.dirname(outPath), { recursive: true });
+			Deno.writeFileSync(outPath, parsed.rawContent);
+			log.info(`✅ Сохранено: ${outPath} (${parsed.rawContent.length} байт)`);
+		} catch (err) {
+			log.error(`Ошибка сохранения ${outPath}:`, err);
+			return undefined;
+		}
+	} else if (
+		outputMode === 'memory' || (!options?.output && !options?.outputRelative)
+	) {
+		log.info(`✅ Распаковано (memory): ${outPath}`);
+	}
 
-  return {
-    path: outPath,
-    type: parsed.type,
-    content: parsed.content,
-    rawContent: parsed.rawContent,
-    timings,
-  };
+	return {
+		path: outPath,
+		type: parsed.type,
+		content: parsed.content,
+		rawContent: parsed.rawContent,
+		timings,
+	};
 }

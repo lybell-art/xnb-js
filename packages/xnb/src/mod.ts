@@ -1,5 +1,5 @@
-export * from "./core.ts";
+export * from './core.ts';
 
-import * as Core from "./core.ts";
+import * as Core from './core.ts';
 
 export default Core;

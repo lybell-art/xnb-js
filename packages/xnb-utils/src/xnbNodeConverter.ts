@@ -1,4 +1,4 @@
-import { getGlobalRegistry } from "@lijspoop/xnb";
+import { getGlobalRegistry } from '@lijspoop/xnb';
 
 /** Информация о ридере, как хранится в XNB */
 interface ReaderInfo {
@@ -49,7 +49,7 @@ function deepCopy<T>(obj: T): T {
 		return newObj;
 	}
 
-	if (obj !== null && typeof obj === "object") {
+	if (obj !== null && typeof obj === 'object') {
 		const newObj = {} as T;
 		for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
 			(newObj as Record<string, unknown>)[key] = deepCopy(value);
@@ -62,20 +62,20 @@ function deepCopy<T>(obj: T): T {
 
 function isPrimitiveReaderType(reader: string): boolean {
 	switch (reader) {
-		case "Boolean":
-		case "Int32":
-		case "UInt32":
-		case "Single":
-		case "Double":
-		case "Char":
-		case "String":
-		case "":
-		case "Vector2":
-		case "Vector3":
-		case "Vector4":
-		case "Rectangle":
-		case "Rect":
-		case "Point":
+		case 'Boolean':
+		case 'Int32':
+		case 'UInt32':
+		case 'Single':
+		case 'Double':
+		case 'Char':
+		case 'String':
+		case '':
+		case 'Vector2':
+		case 'Vector3':
+		case 'Vector4':
+		case 'Rectangle':
+		case 'Rect':
+		case 'Point':
 			return true;
 		default:
 			return false;
@@ -84,10 +84,10 @@ function isPrimitiveReaderType(reader: string): boolean {
 
 function isExportReaderType(reader: string): boolean {
 	switch (reader) {
-		case "Texture2D":
-		case "TBin":
-		case "Effect":
-		case "BmFont":
+		case 'Texture2D':
+		case 'TBin':
+		case 'Effect':
+		case 'BmFont':
 			return true;
 		default:
 			return false;
@@ -127,17 +127,17 @@ function convertJsonContentsToXnbNode(
 		}
 
 		// Nullable-тип
-		if (reader && reader.startsWith("Nullable")) {
+		if (reader && reader.startsWith('Nullable')) {
 			let nullableData: unknown;
 			let trav: number;
-			const [, blockTraversedStr = "1"] = reader.split(":");
+			const [, blockTraversedStr = '1'] = reader.split(':');
 			const blockTraversed = +blockTraversedStr;
 
 			if (obj === null) {
 				nullableData = null;
 				trav = index + blockTraversed;
 			} else if (
-				typeof obj === "object" &&
+				typeof obj === 'object' &&
 				obj !== null &&
 				Object.keys(obj as Record<string, unknown>).length === 0
 			) {
@@ -158,7 +158,7 @@ function convertJsonContentsToXnbNode(
 
 			return {
 				converted: {
-					type: "Nullable",
+					type: 'Nullable',
 					data: { data: nullableData },
 				},
 				traversed: trav,
@@ -167,8 +167,8 @@ function convertJsonContentsToXnbNode(
 
 		// Экспортируемые типы (Texture2D, TBin, Effect, BmFont)
 		if (reader && isExportReaderType(reader)) {
-			if (reader === "Texture2D") {
-				extractedImages.push({ path: path.join(".") });
+			if (reader === 'Texture2D') {
+				extractedImages.push({ path: path.join('.') });
 				return {
 					converted: {
 						type: reader,
@@ -177,8 +177,8 @@ function convertJsonContentsToXnbNode(
 					traversed: index,
 				};
 			}
-			if (reader === "TBin") {
-				extractedMaps.push({ path: path.join(".") });
+			if (reader === 'TBin') {
+				extractedMaps.push({ path: path.join('.') });
 			}
 			return {
 				converted: { type: reader, data: {} },
@@ -193,18 +193,18 @@ function convertJsonContentsToXnbNode(
 		let traversed = index;
 		let first = true;
 		const isComplex = reader !== undefined &&
-			!reader.startsWith("Dictionary") &&
-			!reader.startsWith("Array") &&
-			!reader.startsWith("List");
-		const [readerType, complexBlockTraversedStr = "1"] = reader
-			? reader.split(":")
+			!reader.startsWith('Dictionary') &&
+			!reader.startsWith('Array') &&
+			!reader.startsWith('List');
+		const [readerType, complexBlockTraversedStr = '1'] = reader
+			? reader.split(':')
 			: [];
 		const complexBlockTraversed = reader ? +complexBlockTraversedStr : 1;
 
 		// пустая коллекция
 		if (
 			obj !== null &&
-			typeof obj === "object" &&
+			typeof obj === 'object' &&
 			Object.keys(obj as Record<string, unknown>).length === 0
 		) {
 			return {
@@ -215,9 +215,9 @@ function convertJsonContentsToXnbNode(
 
 		for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
 			let newIndex: number;
-			if (readerType?.startsWith("Dictionary")) newIndex = index + 2;
+			if (readerType?.startsWith('Dictionary')) newIndex = index + 2;
 			else if (
-				readerType?.startsWith("Array") || readerType?.startsWith("List")
+				readerType?.startsWith('Array') || readerType?.startsWith('List')
 			) {
 				newIndex = index + 1;
 			} else newIndex = traversed + 1;
@@ -251,25 +251,25 @@ function convertJsonContentsToXnbNode(
 
 // Обратное преобразование (из YAML-узлов в обычные JSON-данные)
 function convertJsonContentsFromXnbNode(obj: unknown): unknown {
-	if (obj === null || typeof obj !== "object") return obj;
+	if (obj === null || typeof obj !== 'object') return obj;
 
-	if (typeof obj === "object" && obj !== null && "data" in obj) {
+	if (typeof obj === 'object' && obj !== null && 'data' in obj) {
 		const node = obj as { type: string; data: unknown };
 		let data = node.data;
 
 		if (isPrimitiveReaderType(node.type)) return deepCopy(data);
 		if (isExportReaderType(node.type)) {
 			const copy = deepCopy(data) as Record<string, unknown>;
-			if (node.type === "Texture2D") copy.export = "Texture2D.png";
-			else if (node.type === "Effect") copy.export = "Effect.cso";
-			else if (node.type === "TBin") copy.export = "TBin.tbin";
-			else if (node.type === "BmFont") copy.export = "BmFont.xml";
+			if (node.type === 'Texture2D') copy.export = 'Texture2D.png';
+			else if (node.type === 'Effect') copy.export = 'Effect.cso';
+			else if (node.type === 'TBin') copy.export = 'TBin.tbin';
+			else if (node.type === 'BmFont') copy.export = 'BmFont.xml';
 			return copy;
 		}
-		if (node.type.startsWith("Nullable")) {
+		if (node.type.startsWith('Nullable')) {
 			if (
 				data === null ||
-				(typeof data === "object" && data !== null && "data" in data &&
+				(typeof data === 'object' && data !== null && 'data' in data &&
 					(data as { data: unknown }).data === null)
 			) {
 				return null;
@@ -285,7 +285,7 @@ function convertJsonContentsFromXnbNode(obj: unknown): unknown {
 		return obj.map(convertJsonContentsFromXnbNode);
 	}
 
-	if (typeof obj === "object" && obj !== null) {
+	if (typeof obj === 'object' && obj !== null) {
 		const newObj: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
 			newObj[key] = convertJsonContentsFromXnbNode(value);
@@ -306,7 +306,7 @@ export function toXnbNodeData(json: XnbJson): XnbNodeYaml {
 	const registry = getGlobalRegistry();
 	const toYamlJson: XnbNodeYaml = {
 		xnbData: {
-			target: "",
+			target: '',
 			compressed: false,
 			hiDef: false,
 			readerData: [],
@@ -328,7 +328,9 @@ export function toXnbNodeData(json: XnbJson): XnbNodeYaml {
 
 	const rawContent = JSON.parse(JSON.stringify(json.content, (key, value) => {
 		// Для экспортируемых типов заменяем бинарные данные на null, чтобы не копировать большие массивы
-		if (key === 'data' && typeof value === 'object' && value instanceof Uint8Array) {
+		if (
+			key === 'data' && typeof value === 'object' && value instanceof Uint8Array
+		) {
 			return null;
 		}
 		return value;
@@ -336,21 +338,21 @@ export function toXnbNodeData(json: XnbJson): XnbNodeYaml {
 
 	const mainReader = registry.simplifyType(readerData[0].type);
 	let readersTypeList = registry.getReaderTypeList(mainReader);
-	if (mainReader === "SpriteFont") {
+	if (mainReader === 'SpriteFont') {
 		readersTypeList = [
-			"SpriteFont",
-			"Texture2D",
-			"List<Rectangle>",
-			"Rectangle",
-			"List<Rectangle>",
-			"Rectangle",
-			"List<Char>",
-			"Char",
+			'SpriteFont',
+			'Texture2D',
+			'List<Rectangle>',
+			'Rectangle',
+			'List<Rectangle>',
+			'Rectangle',
+			'List<Char>',
+			'Char',
 			null,
-			"List<Vector3>",
-			"Vector3",
-			"Nullable<Char>",
-			"Char",
+			'List<Vector3>',
+			'Vector3',
+			'Nullable<Char>',
+			'Char',
 			null,
 		];
 
@@ -376,7 +378,7 @@ export function toXnbNodeData(json: XnbJson): XnbNodeYaml {
 export function fromXnbNodeData(json: XnbNodeYaml): XnbJson {
 	const registry = getGlobalRegistry();
 	const result: XnbJson = {
-		header: { target: "", formatVersion: 5, compressed: false, hidef: false },
+		header: { target: '', formatVersion: 5, compressed: false, hidef: false },
 		readers: [],
 		content: undefined,
 	};
@@ -386,7 +388,7 @@ export function fromXnbNodeData(json: XnbNodeYaml): XnbJson {
 		target,
 		formatVersion: 5,
 		compressed: compressed
-			? (target === "a" || target === "i" ? 0x40 : 0x80)
+			? (target === 'a' || target === 'i' ? 0x40 : 0x80)
 			: 0,
 		hidef,
 	};
@@ -394,7 +396,7 @@ export function fromXnbNodeData(json: XnbNodeYaml): XnbJson {
 	result.content = convertJsonContentsFromXnbNode(json.content);
 
 	// Корректировка имени поля для SpriteFont
-	if (registry.simplifyType(result.readers[0].type) === "SpriteFont") {
+	if (registry.simplifyType(result.readers[0].type) === 'SpriteFont') {
 		const content = result.content as Record<string, unknown>;
 		content.verticalLineSpacing = content.verticalSpacing;
 		delete content.verticalSpacing;

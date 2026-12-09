@@ -28,13 +28,13 @@ const kColourMetricUniform = 1 << 6;
 const kWeightColourByAlpha = 1 << 7;
 
 export {
-  kDxt1,
-  kDxt3,
-  kDxt5,
-  kColourIterativeClusterFit,
-  kColourClusterFit,
-  kColourRangeFit,
-  kColourMetricPerceptual,
-  kColourMetricUniform,
-  kWeightColourByAlpha,
+	kColourClusterFit,
+	kColourIterativeClusterFit,
+	kColourMetricPerceptual,
+	kColourMetricUniform,
+	kColourRangeFit,
+	kDxt1,
+	kDxt3,
+	kDxt5,
+	kWeightColourByAlpha,
 };

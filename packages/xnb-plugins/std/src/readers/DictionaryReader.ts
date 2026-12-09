@@ -1,68 +1,82 @@
-import type { ReaderDefinitionBase } from "@lijspoop/xnb";
-import { XnbError } from "@lijspoop/xnb-utils";
+import type { ReaderDefinitionBase } from '@lijspoop/xnb';
+import { XnbError } from '@lijspoop/xnb-utils';
 
 export function DictionaryReader<
-  K extends ReaderDefinitionBase<string> | ReaderDefinitionBase<number> | ReaderDefinitionBase<symbol>,
-  V extends ReaderDefinitionBase,
+	K extends
+		| ReaderDefinitionBase<string>
+		| ReaderDefinitionBase<number>
+		| ReaderDefinitionBase<symbol>,
+	V extends ReaderDefinitionBase,
 >(
-  keyReader: K,
-  valueReader: V,
+	keyReader: K,
+	valueReader: V,
 ) {
-  if (!keyReader || !valueReader) {
-    throw new XnbError("DictionaryReader expects exactly two type arguments");
-  }
+	if (!keyReader || !valueReader) {
+		throw new XnbError('DictionaryReader expects exactly two type arguments');
+	}
 
-  const dictType = `Dictionary<${keyReader.type},${valueReader.type}>`;
+	const dictType = `Dictionary<${keyReader.type},${valueReader.type}>`;
 
-  return {
-    type: dictType,
-    isValueType: false,
-    read(buffer, resolver) {
-      const dictionary = {} as Record<ReturnType<K["read"]>, ReturnType<V["read"]>>;
-      
-      const length = buffer.readUInt32();
+	return {
+		type: dictType,
+		isValueType: false,
+		read(buffer, resolver) {
+			const dictionary = {} as Record<
+				ReturnType<K['read']>,
+				ReturnType<V['read']>
+			>;
 
-      for (let i = 0; i < length; i++) {
-        const key = keyReader.isValueType ? keyReader.read(buffer, resolver) : resolver.read(buffer);
-        const value = valueReader.isValueType ? valueReader.read(buffer, resolver) : resolver.read(buffer);
+			const length = buffer.readUInt32();
 
-        dictionary[key as ReturnType<K["read"]>] = value as ReturnType<V['read']>;
-      }
+			for (let i = 0; i < length; i++) {
+				const key = keyReader.isValueType
+					? keyReader.read(buffer, resolver)
+					: resolver.read(buffer);
+				const value = valueReader.isValueType
+					? valueReader.read(buffer, resolver)
+					: resolver.read(buffer);
 
-      return dictionary;
-    },
-    write(buffer, content, resolver) {
-      resolver.writeReaderIndex(buffer, dictType);
+				dictionary[key as ReturnType<K['read']>] = value as ReturnType<
+					V['read']
+				>;
+			}
 
-      const keys = Object.keys(content) as (ReturnType<K["read"]>)[];
+			return dictionary;
+		},
+		write(buffer, content, resolver) {
+			resolver.writeReaderIndex(buffer, dictType);
 
-      buffer.writeUInt32(keys.length);
+			const keys = Object.keys(content) as (ReturnType<K['read']>)[];
 
-      for (const key of keys) {
-        if (!keyReader.isValueType) {
-          const fullType = keyReader.fullTypes?.[0] ?? keyReader.type;
-          resolver.writeReaderIndex(buffer, fullType);
-        }
+			buffer.writeUInt32(keys.length);
 
-        (keyReader as ReaderDefinitionBase).write(buffer, key, resolver);
+			for (const key of keys) {
+				if (!keyReader.isValueType) {
+					const fullType = keyReader.fullTypes?.[0] ?? keyReader.type;
+					resolver.writeReaderIndex(buffer, fullType);
+				}
 
-        const value = content[key];
-        if (!valueReader.isValueType) {
-          const fullType = valueReader.fullTypes?.[0] ?? valueReader.type;
-          resolver.writeReaderIndex(buffer, fullType);
-        }
-        
-        valueReader.write(buffer, value, resolver);
-      }
-    },
-    parseTypeList() {
-      const keyList = keyReader.parseTypeList
-        ? keyReader.parseTypeList()
-        : [keyReader.type];
-      const valueList = valueReader.parseTypeList
-        ? valueReader.parseTypeList()
-        : [valueReader.type];
-      return [dictType, ...keyList, ...valueList];
-    },
-  } satisfies ReaderDefinitionBase<Record<ReturnType<K["read"]>, ReturnType<V["read"]>>>;
+				(keyReader as ReaderDefinitionBase).write(buffer, key, resolver);
+
+				const value = content[key];
+				if (!valueReader.isValueType) {
+					const fullType = valueReader.fullTypes?.[0] ?? valueReader.type;
+					resolver.writeReaderIndex(buffer, fullType);
+				}
+
+				valueReader.write(buffer, value, resolver);
+			}
+		},
+		parseTypeList() {
+			const keyList = keyReader.parseTypeList
+				? keyReader.parseTypeList()
+				: [keyReader.type];
+			const valueList = valueReader.parseTypeList
+				? valueReader.parseTypeList()
+				: [valueReader.type];
+			return [dictType, ...keyList, ...valueList];
+		},
+	} satisfies ReaderDefinitionBase<
+		Record<ReturnType<K['read']>, ReturnType<V['read']>>
+	>;
 }

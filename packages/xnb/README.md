@@ -1,6 +1,7 @@
 # @lijspoop/xnb
 
-Ядро форка: чтение, запись, упаковка и распаковка XNB‑файлов, а также высокоуровневые операции с файловой системой.
+Ядро форка: чтение, запись, упаковка и распаковка XNB‑файлов, а также
+высокоуровневые операции с файловой системой.
 
 Установка:
 
@@ -12,13 +13,13 @@ deno add jsr:@lijspoop/xnb
 
 ```typescript
 import {
-  bufferToXnb,
-  bufferToContents,
-  pack,
-  unpackDir,
-  unpackFile,
-  PluginRegistry,
-  // …
+	bufferToContents,
+	bufferToXnb,
+	pack,
+	PluginRegistry,
+	unpackDir,
+	unpackFile,
+	// …
 } from '@lijspoop/xnb';
 ```
 
@@ -29,7 +30,8 @@ import {
 - Функции `unpackDir`, `unpackFile` для пакетной и одиночной распаковки.
 - Утилиты `pack`, `fileMapper`, `makeHeader` для упаковки.
 
-Примеры использования смотри в основном [README](../../README.md) или [API.md](../../API.md).
+Примеры использования смотри в основном [README](../../README.md) или
+[API.md](../../API.md).
 
 ---
 
