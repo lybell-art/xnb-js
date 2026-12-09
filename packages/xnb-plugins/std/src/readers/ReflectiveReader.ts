@@ -1,17 +1,16 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export function ReflectiveReader<T extends ReaderDefinitionBase>(
-	inner: T,
+export function ReflectiveReader<T>(
+	inner: ReaderDefinitionBase<T>,
 ) {
 	return {
 		type: inner.type,
 		isValueType: false,
-		read(buffer, resolver) {
+		read(buffer, resolver): T {
 			return inner.read(buffer, resolver);
 		},
 		write(buffer, content, resolver) {
 			if (!inner.isValueType) {
-				// для ссылочного типа сначала записываем индекс внутреннего ридера
 				const fullType = inner.fullTypes?.[0] ?? inner.type;
 				resolver.writeReaderIndex(buffer, fullType);
 			}
@@ -21,5 +20,5 @@ export function ReflectiveReader<T extends ReaderDefinitionBase>(
 		parseTypeList: inner.parseTypeList
 			? () => inner.parseTypeList!()
 			: undefined,
-	} satisfies ReaderDefinitionBase<ReturnType<T['read']>>;
+	} satisfies ReaderDefinitionBase<T>;
 }

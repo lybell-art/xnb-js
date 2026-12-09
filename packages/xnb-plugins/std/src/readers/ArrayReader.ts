@@ -1,8 +1,8 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 import { XnbError } from '@lijspoop/xnb-utils';
 
-export function ArrayReader<T extends ReaderDefinitionBase>(
-	elementReader: T,
+export function ArrayReader<T>(
+	elementReader: ReaderDefinitionBase<T>,
 ) {
 	if (!elementReader) {
 		throw new XnbError('ArrayReader expects exactly one type argument');
@@ -15,22 +15,20 @@ export function ArrayReader<T extends ReaderDefinitionBase>(
 		isValueType: false,
 		read(buffer, resolver) {
 			const length = buffer.readUInt32();
-			const result = [] as Array<ReturnType<T['read']>>;
+			const result: T[] = [];
 
 			for (let i = 0; i < length; i++) {
 				if (elementReader.isValueType) {
 					result.push(elementReader.read(buffer, resolver));
 				} else {
-					result.push(resolver.read(buffer));
+					result.push(resolver.read<T>(buffer));
 				}
 			}
+
 			return result;
 		},
 		write(buffer, content, resolver) {
-			// Индекс ридера массива
 			resolver.writeReaderIndex(buffer, arrayType);
-
-			// Длина массива
 			buffer.writeUInt32(content.length);
 
 			for (const item of content) {
@@ -48,7 +46,8 @@ export function ArrayReader<T extends ReaderDefinitionBase>(
 			const innerList = elementReader.parseTypeList
 				? elementReader.parseTypeList()
 				: [elementReader.type];
+
 			return [`${arrayType}:${innerList.length}`, ...innerList];
 		},
-	} satisfies ReaderDefinitionBase<Array<ReturnType<T['read']>>>;
+	} satisfies ReaderDefinitionBase<T[]>;
 }
