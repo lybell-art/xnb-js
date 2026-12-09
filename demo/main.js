@@ -34,7 +34,7 @@ const contentOnlyCheckbox = document.getElementById('contentOnly');
 const compressionSlider = document.getElementById('compressionLevel');
 const compressionValueSpan = document.getElementById('compressionValue');
 
-let settings = {
+const settings = {
 	metaFormat: 'json',
 	contentOnly: true,
 	compressionLevel: 4,
