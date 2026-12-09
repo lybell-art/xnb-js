@@ -1,5 +1,7 @@
 # lijspoop/xnb-js
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lijspoop/xnb-js)
+
 Современный форк [lybell-art/xnb-js](https://github.com/lybell-art/xnb-js) —
 утилита для упаковки и распаковки XNB‑файлов (Stardew Valley, XNA).
 
