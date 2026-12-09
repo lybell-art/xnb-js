@@ -2,8 +2,8 @@ import type { PluginDefinition } from '@lijspoop/xnb';
 import type { DeflateOptions, InflateOptions } from 'pako';
 
 export interface SearchResult {
-	parent: Record<string, any>;
-	value: any;
+	parent: Record<string, unknown>;
+	value: unknown;
 }
 
 export interface BlobData {
