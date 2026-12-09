@@ -12,36 +12,11 @@ import StdPlugin from '@lijspoop/xnb-plugin-std';
  * Ключи – упрощённые имена ридеров, значения – соответствующие ReaderDefinition.
  * Встроенные ридеры добавляются в отдельном файле `xnb-env.d.ts`.
  */
+// deno-lint-ignore no-empty-interface -- наполняется через module augmentation из плагинов
+export interface RegisteredReaders {}
 
-export interface RegisteredReaders {
-	// BmFont: typeof StdPlugin.Readers.BmFont;
-	// Boolean: typeof StdPlugin.Readers.Boolean;
-	// Char: typeof StdPlugin.Readers.Char;
-	// Double: typeof StdPlugin.Readers.Double;
-	// Effect: typeof StdPlugin.Readers.Effect;
-	// Enum: typeof StdPlugin.Readers.Enum;
-	// Int32: typeof StdPlugin.Readers.Int32;
-	// Point: typeof StdPlugin.Readers.Point;
-	// Rectangle: typeof StdPlugin.Readers.Rectangle;
-	// Single: typeof StdPlugin.Readers.Single;
-	// SpriteFont: typeof StdPlugin.Readers.SpriteFont;
-	// String: typeof StdPlugin.Readers.String;
-	// TBin: typeof StdPlugin.Readers.TBin;
-	// Texture2D: typeof StdPlugin.Readers.Texture2D;
-	// UInt32: typeof StdPlugin.Readers.UInt32;
-	// Vector2: typeof StdPlugin.Readers.Vector2;
-	// Vector3: typeof StdPlugin.Readers.Vector3;
-	// Vector4: typeof StdPlugin.Readers.Vector4;
-	// Video: typeof StdPlugin.Readers.Video;
-}
-
-export interface RegisteredGenericReaders {
-	// Array: typeof StdPlugin.GenericReaders.Array;
-	// Dictionary: typeof StdPlugin.GenericReaders.Dictionary;
-	// List: typeof StdPlugin.GenericReaders.List;
-	// Nullable: typeof StdPlugin.GenericReaders.Nullable;
-	// Reflective: typeof StdPlugin.GenericReaders.Reflective;
-}
+// deno-lint-ignore no-empty-interface -- наполняется через module augmentation из плагинов
+export interface RegisteredGenericReaders {}
 
 /**
  * Базовая сигнатура ридера.
