@@ -70,9 +70,9 @@ function sliceArray(
 	start: number,
 	end?: number,
 ): Uint8Array | number[] {
-	if (typeof (array as any).buffer !== 'undefined') {
-		if (Uint8Array.prototype.slice !== undefined) {
-			return (array as Uint8Array).slice(start, end);
+	if (array instanceof Uint8Array) {
+		if (typeof Uint8Array.prototype.slice === 'function') {
+			return array.slice(start, end);
 		} else {
 			const len = array.length;
 			start = start | 0;
@@ -146,8 +146,8 @@ export function decompressBlock(
 ): number {
 	if (sLength === undefined) sLength = (src as Uint8Array).length - 2 * sIndex;
 	let mLength: number, mOffset: number, n: number, i: number;
-	const hasCopyWithin = (dst as any).copyWithin !== undefined &&
-		(dst as any).fill !== undefined;
+	const hasCopyWithin = typeof dst.copyWithin === 'function' &&
+		typeof dst.fill === 'function';
 	const sEnd: number = sIndex + sLength;
 	while (sIndex < sEnd) {
 		const token = src[sIndex++];
@@ -174,10 +174,10 @@ export function decompressBlock(
 		}
 		mLength += minMatch;
 		if (hasCopyWithin && mOffset === 1) {
-			(dst as any).fill((dst as any)[dIndex - 1] | 0, dIndex, dIndex + mLength);
+			dst.fill(dst[dIndex - 1] | 0, dIndex, dIndex + mLength);
 			dIndex += mLength;
 		} else if (hasCopyWithin && mOffset > mLength && mLength > 31) {
-			(dst as any).copyWithin(
+			dst.copyWithin(
 				dIndex,
 				dIndex - mOffset,
 				dIndex - mOffset + mLength,

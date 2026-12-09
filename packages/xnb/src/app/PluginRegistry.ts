@@ -22,7 +22,7 @@ export interface RegisteredGenericReaders {}
  * Базовая сигнатура ридера.
  */
 export interface ReaderDefinitionBase<
-	T = any,
+	T = unknown,
 	Async extends boolean = false,
 > {
 	/** Упрощённое имя типа */
@@ -35,7 +35,7 @@ export interface ReaderDefinitionBase<
 		resolver: ReaderResolver,
 	): Async extends false ? T : Promise<T>;
 	/** Запись значения */
-	write: (buffer: BufferWriter, content: T, resolver: ReaderResolver) => void;
+	write(buffer: BufferWriter, content: T, resolver: ReaderResolver): void;
 	/** Список подтипов */
 	parseTypeList?: () => string[];
 	/** Полные имена ридеров (из заголовка XNB) */
@@ -85,9 +85,48 @@ export function parseGenericTypeString(type: string): ParsedGenericType | null {
 	return { name, args };
 }
 
+/**
+ * Сигнатура для хранения generic-фабрик.
+ * Конкретные аргументы и возвращаемые типы сохраняются
+ * в исходных определениях фабрик.
+ */
 export type GenericReaderFactory = (
-	...readers: ReaderDefinitionBase[]
-) => ReaderDefinitionBase;
+	...readers: never[]
+) => unknown;
+
+function isReaderDefinition(
+	value: unknown,
+): value is ReaderDefinitionBase {
+	if (typeof value !== 'object' || value === null) return false;
+
+	const record = value as Record<string, unknown>;
+
+	return typeof record.type === 'string' &&
+		typeof record.read === 'function' &&
+		typeof record.write === 'function';
+}
+
+/**
+ * Вызывает generic-фабрику после разрешения её аргументов.
+ */
+function invokeGenericFactory(
+	factory: GenericReaderFactory,
+	readers: ReaderDefinitionBase[],
+): ReaderDefinitionBase {
+	const invoke = factory as unknown as (
+		...readers: ReaderDefinitionBase[]
+	) => unknown;
+
+	const result = invoke(...readers);
+
+	if (!isReaderDefinition(result)) {
+		throw new XnbError(
+			'Generic reader factory returned an invalid reader definition',
+		);
+	}
+
+	return result;
+}
 
 // ---------------------------------------------------------------------------
 // Реестр плагинов
@@ -151,7 +190,7 @@ export class PluginRegistry {
 	// Публичные методы регистрации
 	// ---------------------------------------------------------------
 
-	registerReaders(readers: Record<string, ReaderDefinitionBase<any>>): void {
+	registerReaders(readers: Record<string, ReaderDefinitionBase>): void {
 		for (const [key, def] of Object.entries(readers)) {
 			const alreadyExists = this.readers.has(key);
 
@@ -225,32 +264,36 @@ export class PluginRegistry {
 
 	/**
 	 * Разрешает generic-ридер, принимая строку в одном из двух форматов:
-	 * - упрощённый: Array<Int32>
+	 * - упрощённый: Array\<String\>
 	 * - полный CLR:  Microsoft.Xna.Framework.Content.ArrayReader[[System.String]]
 	 */
 	resolveGenericReader(typeString: string): ReaderDefinitionBase | undefined {
-		// 1. Пробуем упрощённый формат (Name<...>)
 		let parsed = parseGenericTypeString(typeString);
-		// 2. Если не получилось, пробуем CLR-формат (Name[[...]])
+
 		if (!parsed) {
 			parsed = parseClrGenericType(typeString);
 		}
+
 		if (!parsed) return undefined;
 
-		// Ищем фабрику по имени generic-ридера
 		const factory = this.getGenericFactory(parsed.name);
 		if (!factory) return undefined;
 
-		// Разрешаем аргументы (они сами могут быть generic или простыми)
-		const argReaders = parsed.args.map((arg) => this.resolveType(arg));
+		const argReaders: ReaderDefinitionBase[] = [];
 
-		if (argReaders.some((r) => !r)) {
-			throw new XnbError(
-				`Cannot resolve all arguments of generic type "${typeString}"`,
-			);
+		for (const arg of parsed.args) {
+			const reader = this.resolveType(arg);
+
+			if (!reader) {
+				throw new XnbError(
+					`Cannot resolve all arguments of generic type "${typeString}"`,
+				);
+			}
+
+			argReaders.push(reader);
 		}
 
-		return factory(...(argReaders as ReaderDefinitionBase[]));
+		return invokeGenericFactory(factory, argReaders);
 	}
 
 	/** Получить generic-фабрику */
@@ -356,15 +399,21 @@ export class PluginRegistry {
 const REGISTRY_KEY = Symbol.for('__xnb_plugin_registry__');
 
 export function getGlobalRegistry(): PluginRegistry {
-	const store = globalThis as any;
-	if (!store[REGISTRY_KEY]) {
-		store[REGISTRY_KEY] = new PluginRegistry();
-	}
-	return store[REGISTRY_KEY];
+	const store = globalThis as unknown as Record<PropertyKey, unknown>;
+	const current = store[REGISTRY_KEY];
+	if (
+		current !== null && typeof current === 'object' &&
+		'registerReaders' in current &&
+		typeof current.registerReaders === 'function'
+	) return current as PluginRegistry;
+	const registry = new PluginRegistry();
+	store[REGISTRY_KEY] = registry;
+	return registry;
 }
 
 export function setGlobalRegistry(registry: PluginRegistry): void {
-	(globalThis as any)[REGISTRY_KEY] = registry;
+	const store = globalThis as unknown as Record<PropertyKey, unknown>;
+	store[REGISTRY_KEY] = registry;
 }
 
 // ---------------------------------------------------------------------------
