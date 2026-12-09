@@ -18,5 +18,13 @@
 		"@std/fs": "jsr:@std/fs@^1.0.24",
 		"@std/path": "jsr:@std/path@^1.1.6",
 		"@xmldom/xmldom": "npm:@xmldom/xmldom@^0.9.10"
+	},
+	"fmt": {
+		"useTabs": true,
+		"singleQuote": true,
+		"exclude": ["demo/xnb.module.js"]
+	},
+	"lint": {
+		"exclude": ["demo/xnb.module.js"]
 	}
 }
