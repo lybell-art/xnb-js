@@ -24,6 +24,7 @@ function isTypeObject(obj: unknown): obj is TypedData {
 		typeof obj === 'object' &&
 		obj !== null &&
 		Object.prototype.hasOwnProperty.call(obj, 'type') &&
+		typeof (obj as { type?: unknown }).type === 'string' &&
 		Object.prototype.hasOwnProperty.call(obj, 'data')
 	);
 }
@@ -64,7 +65,8 @@ function stringify(obj: unknown, gap: string, indentation: number): string {
 			if (Object.prototype.hasOwnProperty.call(obj, key)) {
 				str += gap.repeat(indentation + 1);
 				if (isArray) {
-					str += '- ' + stringify((obj as any)[key], gap, indentation + 1);
+					str += '- ' +
+						stringify((obj as unknown[])[Number(key)], gap, indentation + 1);
 				} else {
 					// Если ключ содержит ': ', оборачиваем его в кавычки через JSON.stringify
 					const formattedKey = key.includes(': ') ? JSON.stringify(key) : key;
@@ -241,8 +243,8 @@ class LineGenerator {
  * @param lineGroup группа строк с одинаковым базовым отступом
  * @param type      тег типа (из `#!тип`), если был указан для этой группы
  */
-function getObject(lineGroup: LineGenerator, type?: string): any {
-	let object: any = undefined;
+function getObject(lineGroup: LineGenerator, type?: string): unknown {
+	let object: Record<string, unknown> | unknown[] | undefined;
 
 	while (!lineGroup.finished()) {
 		const line = lineGroup.next();
@@ -263,7 +265,7 @@ function getObject(lineGroup: LineGenerator, type?: string): any {
 		}
 
 		let key: string | undefined;
-		let value: any;
+		let value: string;
 
 		if (keyMatch) {
 			// Это объект
@@ -280,16 +282,16 @@ function getObject(lineGroup: LineGenerator, type?: string): any {
 		}
 
 		// Если значение не пустое, парсим его как примитив, иначе читаем вложенную группу
-		if (value) {
-			value = getValue(value, typeTag);
-		} else {
-			value = getObject(lineGroup.nextGroup(), typeTag);
-		}
+		const parsedValue = value
+			? getValue(value, typeTag)
+			: getObject(lineGroup.nextGroup(), typeTag);
 
-		if (Array.isArray(object)) {
-			object.push(value);
-		} else {
-			object[key!] = value;
+		if (object !== undefined) {
+			if (Array.isArray(object)) {
+				object.push(parsedValue);
+			} else if (key !== undefined) {
+				object[key] = parsedValue;
+			}
 		}
 	}
 
@@ -305,8 +307,8 @@ function getObject(lineGroup: LineGenerator, type?: string): any {
  * Преобразует строковое представление примитива (число, строка, null, boolean)
  * в соответствующее значение. Если задан тип, оборачивает в `TypedData`.
  */
-function getValue(value: string, type?: string): any {
-	const parsed = JSON.parse(value);
+function getValue(value: string, type?: string): unknown {
+	const parsed: unknown = JSON.parse(value);
 	if (type) {
 		return { type, data: parsed } as TypedData;
 	}
@@ -316,7 +318,7 @@ function getValue(value: string, type?: string): any {
 /**
  * Разбирает YAML-подобную строку (с тегами `#!тип`) в обычный JS-объект.
  */
-function parse(str: string): any {
+function parse(str: string): unknown {
 	// Заменяем табуляции на два пробела для единообразия
 	const lines = str.replace(/\t/g, '  ').split('\n');
 	const lineGenerator = new LineGenerator(lines);
