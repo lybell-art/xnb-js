@@ -99,9 +99,9 @@ export const Texture2DReader = {
 				data[i + 3] = alpha;
 			} else {
 				// полностью прозрачный пиксель — оставляем нули
-				data[i] = data[i];
-				data[i + 1] = data[i + 1];
-				data[i + 2] = data[i + 2];
+				data[i] = 0;
+				data[i + 1] = 0;
+				data[i + 2] = 0;
 				data[i + 3] = 0;
 			}
 		}
