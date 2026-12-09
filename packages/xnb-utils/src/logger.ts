@@ -91,7 +91,7 @@ Object.defineProperty(Debug, '__isVisible', {
 Debug.setVisible = (state: boolean) => Logger.setVisible(state);
 
 if (typeof globalThis !== 'undefined') {
-	(globalThis as any).Debug = Debug;
+	(globalThis as Record<string, unknown>).Debug = Debug;
 }
 
 export { Debug, Logger };
