@@ -12,7 +12,9 @@ function tryParseNumber(value: string): string | number {
 	return value;
 }
 
-type NestObject = Record<string, string | number | any>;
+interface NestObject {
+	[key: string]: string | number | NestObject;
+}
 
 /**
  * Строит вложенный объект из плоских ключей, разделённых точкой.
