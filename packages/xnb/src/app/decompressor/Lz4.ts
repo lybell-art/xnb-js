@@ -145,10 +145,10 @@ export function decompressBlock(
 	dIndex: number = 0,
 ): number {
 	if (sLength === undefined) sLength = (src as Uint8Array).length - 2 * sIndex;
-	let mLength: number, mOffset: number, sEnd: number, n: number, i: number;
+	let mLength: number, mOffset: number, n: number, i: number;
 	const hasCopyWithin = (dst as any).copyWithin !== undefined &&
 		(dst as any).fill !== undefined;
-	sEnd = sIndex + sLength;
+	const sEnd: number = sIndex + sLength;
 	while (sIndex < sEnd) {
 		const token = src[sIndex++];
 		let literalCount = token >> 4;
@@ -204,9 +204,9 @@ export function compressBlock(
 		mLength: number,
 		mOffset: number,
 		mStep: number;
-	let literalCount: number, dIndex: number, sEnd: number, n: number;
+	let literalCount: number, dIndex: number, n: number;
 	dIndex = 0;
-	sEnd = sLength + sIndex;
+	const sEnd: number = sLength + sIndex;
 	mAnchor = sIndex;
 	if (sLength >= minLength) {
 		let searchMatchCount = (1 << skipTrigger) + 3;
@@ -235,7 +235,7 @@ export function compressBlock(
 				mIndex++;
 			}
 			mLength = sIndex - mLength;
-			let token = mLength < mlMask ? mLength : mlMask;
+			const token = mLength < mlMask ? mLength : mlMask;
 			if (literalCount >= runMask) {
 				dst[dIndex++] = (runMask << mlBits) + token;
 				for (n = literalCount - runMask; n >= 0xff; n -= 0xff) {
@@ -291,23 +291,19 @@ export function decompressFrame(
 	src: Uint8Array | number[],
 	dst: Uint8Array | number[],
 ): number {
-	let useBlockSum: boolean,
-		useContentSum: boolean,
-		useContentSize: boolean,
-		descriptor: number;
 	let sIndex = 0;
 	let dIndex = 0;
 	if (util.readU32(src as Uint8Array, sIndex) !== magicNum) {
 		throw new Error('invalid magic number');
 	}
 	sIndex += 4;
-	descriptor = src[sIndex++];
+	const descriptor: number = src[sIndex++];
 	if ((descriptor & fdVersionMask) !== fdVersion) {
 		throw new Error('incompatible descriptor version');
 	}
-	useBlockSum = (descriptor & fdBlockChksum) !== 0;
-	useContentSum = (descriptor & fdContentChksum) !== 0;
-	useContentSize = (descriptor & fdContentSize) !== 0;
+	const useBlockSum: boolean = (descriptor & fdBlockChksum) !== 0;
+	const useContentSum: boolean = (descriptor & fdContentChksum) !== 0;
+	const useContentSize: boolean = (descriptor & fdContentSize) !== 0;
 	const bsIdx = (src[sIndex++] >> bsShift) & bsMask;
 	if (bsMap[bsIdx] === undefined) {
 		throw new Error('invalid block size');
@@ -361,7 +357,7 @@ export function compressFrame(
 		if (compSize > blockSize || compSize === 0) {
 			util.writeU32(dst as Uint8Array, dIndex, 0x80000000 | blockSize);
 			dIndex += 4;
-			for (let z = sIndex + blockSize; sIndex < z;) {
+			for (const z = sIndex + blockSize; sIndex < z;) {
 				dst[dIndex++] = src[sIndex++];
 			}
 			remaining -= blockSize;
@@ -384,13 +380,11 @@ export function decompress(
 	src: Uint8Array | number[],
 	maxSize?: number,
 ): Uint8Array | number[] {
-	let dst: Uint8Array | number[];
-	let size: number;
 	if (maxSize === undefined) {
 		maxSize = decompressBound(src);
 	}
-	dst = makeBuffer(maxSize);
-	size = decompressFrame(src, dst);
+	let dst: Uint8Array | number[] = makeBuffer(maxSize);
+	const size: number = decompressFrame(src, dst);
 	if (size !== maxSize) {
 		dst = sliceArray(dst, 0, size);
 	}
@@ -401,13 +395,11 @@ export function compress(
 	src: Uint8Array | number[],
 	maxSize?: number,
 ): Uint8Array | number[] {
-	let dst: Uint8Array | number[];
-	let size: number;
 	if (maxSize === undefined) {
 		maxSize = compressBound(src.length);
 	}
-	dst = makeBuffer(maxSize);
-	size = compressFrame(src, dst);
+	let dst: Uint8Array | number[] = makeBuffer(maxSize);
+	const size: number = compressFrame(src, dst);
 	if (size !== maxSize) {
 		dst = sliceArray(dst, 0, size);
 	}
