@@ -71,7 +71,7 @@ function sliceArray(
 	end?: number,
 ): Uint8Array | number[] {
 	if (typeof (array as any).buffer !== 'undefined') {
-		if (!!Uint8Array.prototype.slice) {
+		if (Uint8Array.prototype.slice !== undefined) {
 			return (array as Uint8Array).slice(start, end);
 		} else {
 			const len = array.length;
