@@ -1,7 +1,6 @@
 import { UTF8ToString } from '@lijspoop/xnb-utils';
 
 const LITTLE_ENDIAN = true;
-const BIG_ENDIAN = false;
 
 export class BufferReader {
 	private _endianus: boolean;

@@ -13,7 +13,6 @@ export class Presser {
 		let frame_size: number;
 		const lzx = new LzxDecoder(16);
 		const decompressed = new BufferWriter(decompressedTodo);
-		let z = 0;
 		while (pos < compressedTodo) {
 			const flag = buffer.readByte();
 			if (flag === 0xFF) {

@@ -1,8 +1,4 @@
-import type {
-	ReaderDefinitionBase,
-	ReaderResolver,
-	XnbContentObject,
-} from '@lijspoop/xnb';
+import type { ReaderDefinitionBase, XnbContentObject } from '@lijspoop/xnb';
 
 export const EffectReader = {
 	type: 'Effect',

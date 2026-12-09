@@ -1,9 +1,4 @@
-import type {
-	BufferReader,
-	BufferWriter,
-	ReaderDefinitionBase,
-	ReaderResolver,
-} from '@lijspoop/xnb';
+import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
 type PngExport = {
 	type: 'png';

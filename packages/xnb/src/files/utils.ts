@@ -1,5 +1,5 @@
 import * as path from '@std/path';
-import type { BlobData, LogLevel, SearchResult } from './types.ts';
+import type { BlobData, SearchResult } from './types.ts';
 
 export type CompiledPatterns = { regexps: RegExp[]; hasPatterns: boolean };
 

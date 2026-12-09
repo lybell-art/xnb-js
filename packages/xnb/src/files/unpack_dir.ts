@@ -125,7 +125,7 @@ export async function unpackDir(
 
 	const handleMessage = (ev: MessageEvent) => {
 		if (ev.data?.type === 'init-done') return;
-		const { filePath, result, error, skipped } = ev.data;
+		const { filePath, result, error } = ev.data;
 
 		const worker = ev.target as Worker;
 
