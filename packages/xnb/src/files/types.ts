@@ -1,9 +1,21 @@
-import type { PluginDefinition } from '@lijspoop/xnb';
+import type {
+	PluginDefinition,
+	XnbContentObject,
+	XnbHeader,
+	XnbReaderInfo,
+} from '@lijspoop/xnb';
 import type { DeflateOptions, InflateOptions } from 'pako';
 
 export interface SearchResult {
 	parent: Record<string, unknown>;
 	value: unknown;
+}
+
+/** Структура JSON, необходимая для создания бинарного XNB. */
+export interface XnbPackJson {
+	header: XnbHeader;
+	readers: XnbReaderInfo[];
+	content: XnbContentObject;
 }
 
 export interface BlobData {

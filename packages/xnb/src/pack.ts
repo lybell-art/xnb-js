@@ -6,16 +6,19 @@ import {
 	type PackData,
 	resolveImports,
 	type ResolveImportsConfig,
+	type XnbPackJson,
 } from './files/index.ts';
+
+export type PackFileInput = File | { name: string; data?: BlobPart };
 
 /**
  * Группирует файлы по базовому имени (без расширения) и добавляет заголовки
  * для файлов без JSON/YAML.
  */
 export function fileMapper(
-	files: Array<{ name: string; data?: any }>,
-): Record<string, Record<string, any>> {
-	const returnMap: Record<string, Record<string, any>> = {};
+	files: PackFileInput[],
+): Record<string, Record<string, BlobPart | undefined>> {
+	const returnMap: Record<string, Record<string, BlobPart | undefined>> = {};
 	const noHeaderMap: Record<string, string> = {};
 
 	for (const file of files) {
@@ -32,8 +35,8 @@ export function fileMapper(
 		const namedFileObj = returnMap[fileName];
 		if (typeof Blob === 'function' && file instanceof Blob) {
 			namedFileObj[extension] = file;
-		} else {
-			namedFileObj[extension] = (file as any).data;
+		} else if ('data' in file) {
+			namedFileObj[extension] = file.data;
 		}
 
 		if (extension === 'json' || extension === 'yaml') {
@@ -51,7 +54,7 @@ export function fileMapper(
 /**
  * Упаковывает JSON‑данные в бинарный ArrayBuffer (XNB).
  */
-export function packJsonToBinary(json: any): ArrayBuffer {
+export function packJsonToBinary(json: XnbPackJson): ArrayBuffer {
 	const xnb = new XnbConverter();
 	return xnb.convert(json);
 }
@@ -59,11 +62,24 @@ export function packJsonToBinary(json: any): ArrayBuffer {
 /**
  * Принимает список файлов (FileList или массив объектов `{name, data}`),
  * упаковывает их в XNB и возвращает Blob'ы (или Uint8Array).
+ * При `verbose: true` возвращает все результаты Promise.allSettled.
  */
 export function pack(
-	files: Array<{ name: string; data?: any }>,
+	files: PackFileInput[],
+	configs: ResolveImportsConfig & { verbose: true },
+): Promise<PromiseSettledResult<PackData>[]>;
+export function pack(
+	files: PackFileInput[],
+	configs?: ResolveImportsConfig & { verbose?: false },
+): Promise<PackData[]>;
+export function pack(
+	files: PackFileInput[],
+	configs: ResolveImportsConfig,
+): Promise<PackData[] | PromiseSettledResult<PackData>[]>;
+export function pack(
+	files: PackFileInput[],
 	configs: ResolveImportsConfig = {},
-): Promise<Array<PackData>> {
+): Promise<PackData[] | PromiseSettledResult<PackData>[]> {
 	const groupedFiles = fileMapper(files);
 	const promises: Array<Promise<PackData>> = [];
 
@@ -88,19 +104,13 @@ export function pack(
 		);
 	}
 
-	return Promise.allSettled(promises).then((blobArray) => {
-		if (configs.verbose === true) {
-			return blobArray as any;
-		}
+	return Promise.allSettled(promises).then((results) => {
+		if (configs.verbose === true) return results;
 
-		return blobArray
-			.filter(
-				(
-					r,
-				): r is PromiseFulfilledResult<
-					{ name: string; data: Blob | Uint8Array }
-				> => r.status === 'fulfilled',
+		return results
+			.filter((result): result is PromiseFulfilledResult<PackData> =>
+				result.status === 'fulfilled'
 			)
-			.map((r) => r.value);
+			.map((result) => result.value);
 	});
 }

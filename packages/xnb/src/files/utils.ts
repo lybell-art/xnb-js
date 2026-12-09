@@ -4,15 +4,16 @@ import type { BlobData, SearchResult } from './types.ts';
 export type CompiledPatterns = { regexps: RegExp[]; hasPatterns: boolean };
 
 export function searchElement(
-	parent: any,
+	parent: unknown,
 	element: string,
 ): SearchResult | null | undefined {
-	if (!parent || typeof parent !== 'object') return;
-	if (Object.prototype.hasOwnProperty.call(parent, element)) {
-		return { parent, value: parent[element] };
+	if (parent === null || typeof parent !== 'object') return;
+	const record = parent as Record<string, unknown>;
+	if (Object.prototype.hasOwnProperty.call(record, element)) {
+		return { parent: record, value: record[element] };
 	}
-	for (const child of Object.values(parent)) {
-		if (child && typeof child === 'object') {
+	for (const child of Object.values(record)) {
+		if (child !== null && typeof child === 'object') {
 			const found = searchElement(child, element);
 			if (found) return found;
 		}
@@ -135,22 +136,63 @@ export function guessDataType(bytes: Uint8Array): string | undefined {
 	return undefined;
 }
 
-export function makeBlob(data: any, dataType?: string): BlobData {
+function toBlobValue(data: unknown): BlobData['data'] {
+	if (typeof data === 'string' || data instanceof Uint8Array) return data;
+	if (data instanceof ArrayBuffer) return data;
+	if (typeof Blob === 'function' && data instanceof Blob) return data;
+	if (
+		typeof SharedArrayBuffer === 'function' &&
+		data instanceof SharedArrayBuffer
+	) return new Uint8Array(data);
+	if (ArrayBuffer.isView(data)) {
+		return Uint8Array.from(
+			new Uint8Array(data.buffer, data.byteOffset, data.byteLength),
+		);
+	}
+	if (Array.isArray(data) && data.every((value) => typeof value === 'number')) {
+		return Uint8Array.from(data);
+	}
+	throw new TypeError('Unsupported data type for blob export');
+}
+
+function toBlobPart(data: BlobData['data']): BlobPart {
+	if (typeof data === 'string') return data;
+
+	if (typeof Blob === 'function' && data instanceof Blob) {
+		return data;
+	}
+
+	if (data instanceof ArrayBuffer) return data;
+
 	if (data instanceof Uint8Array) {
-		const effectiveType = dataType ?? guessDataType(data);
-		const ext = getExtension(effectiveType);
-		return { data, extension: ext };
+		return Uint8Array.from(data);
+	}
+
+	if (
+		typeof SharedArrayBuffer === 'function' &&
+		data instanceof SharedArrayBuffer
+	) {
+		return Uint8Array.from(new Uint8Array(data));
+	}
+
+	throw new TypeError('Unsupported data type for blob export');
+}
+
+export function makeBlob(data: unknown, dataType?: string): BlobData {
+	const blobValue = toBlobValue(data);
+	if (blobValue instanceof Uint8Array) {
+		const effectiveType = dataType ?? guessDataType(blobValue);
+		return { data: blobValue, extension: getExtension(effectiveType) };
 	}
 	if (typeof Blob === 'function') {
 		return {
-			data: new Blob([data], { type: getMimeType(dataType) }),
+			data: new Blob([toBlobPart(blobValue)], {
+				type: getMimeType(dataType),
+			}),
 			extension: getExtension(dataType),
 		};
 	}
-	return {
-		data,
-		extension: getExtension(dataType),
-	};
+	return { data: blobValue, extension: getExtension(dataType) };
 }
 
 export function compilePatterns(
@@ -184,17 +226,19 @@ export function collectXnbFiles(dir: string): string[] {
 }
 
 /** Определяет тип XNB по ридерам */
-export function getXnbType(xnbData: any): string | undefined {
+export function getXnbType(
+	xnbData: { readers?: readonly { type: string }[] } | null | undefined,
+): string | undefined {
 	if (!xnbData?.readers) return undefined;
-	const readerTypes = xnbData.readers.map((r: any) => r.type);
+	const readerTypes = xnbData.readers.map((reader) => reader.type);
 	if (
-		readerTypes.some((t: string) => t.includes('game.content.ConfigReader'))
+		readerTypes.some((type) => type.includes('game.content.ConfigReader'))
 	) return 'json';
-	if (readerTypes.some((t: string) => t.includes('game.content.PngReader'))) {
+	if (readerTypes.some((type) => type.includes('game.content.PngReader'))) {
 		return 'png';
 	}
 	if (
-		readerTypes.some((t: string) => t.includes('game.xml.XmlContentReader'))
+		readerTypes.some((type) => type.includes('game.xml.XmlContentReader'))
 	) return 'xml';
 	return undefined;
 }

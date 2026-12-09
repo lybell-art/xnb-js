@@ -15,20 +15,51 @@ import type {
 
 export type { ExportContentOptions, ExportFilesOptions };
 
+interface ExportPayload {
+	type: string;
+	data: unknown;
+	width?: number;
+	height?: number;
+}
+
+function isExportPayload(value: unknown): value is ExportPayload {
+	return value !== null && typeof value === 'object' &&
+		'type' in value && typeof value.type === 'string' && 'data' in value;
+}
+
+function toPixelData(value: unknown): Uint8Array | Uint16Array {
+	if (value instanceof Uint8Array || value instanceof Uint16Array) return value;
+	if (value instanceof ArrayBuffer) return new Uint8Array(value);
+	if (ArrayBuffer.isView(value)) {
+		return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+	}
+	if (Array.isArray(value) && value.every((item) => typeof item === 'number')) {
+		return Uint8Array.from(value);
+	}
+	throw new XnbError('Invalid pixel data for Texture2D export');
+}
+
 export function exportToBlobData(
 	content: object,
 	options?: ExportContentOptions,
 ): BlobData | null {
 	const found = searchElement(content, 'export');
-	if (found) {
-		const { value } = found;
-		let { type: dataType, data, width, height } = value;
+	if (found && isExportPayload(found.value)) {
+		const { type: dataType } = found.value;
+		let { data } = found.value;
 
 		if (dataType === 'Texture2D' || dataType === 'png') {
-			data = png.toPNG(width, height, new Uint8Array(data), {
+			const { width, height } = found.value;
+			if (typeof width !== 'number' || typeof height !== 'number') {
+				throw new XnbError(
+					'Texture2D export is missing numeric width or height',
+				);
+			}
+			data = png.toPNG(width, height, toPixelData(data), {
 				pako: options?.pako,
 			});
 		}
+
 		return makeBlob(data, dataType);
 	} else if (options?.jsonContent) {
 		const contentJson = JSON.stringify(content, null, '\t');
