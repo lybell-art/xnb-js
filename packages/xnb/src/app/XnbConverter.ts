@@ -178,11 +178,11 @@ export class XnbConverter {
 
     // Таблица ридеров
     buffer.write7BitNumber(json.readers.length);
-    const stringDef = this.registry.resolveSimple("String")!;
     for (const reader of json.readers) {
       const def = this.registry.resolveReader(reader.type);
       if (!def) throw new XnbError(`Unknown reader type: ${reader.type}`);
-      stringDef.write(buffer, reader.type, null!);
+      buffer.write7BitNumber(UTF8Length(reader.type));  
+      buffer.writeString(reader.type);
       buffer.writeUInt32(reader.version);
     }
 
