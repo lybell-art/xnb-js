@@ -1,21 +1,34 @@
 import { existsSync } from '@std/fs/exists';
 import * as path from '@std/path';
-import type { FileData, UnpackDirOptions } from './types.ts';
+import type { FileData, UnpackDirOptions, UnpackFileOptions } from './types.ts';
 import { collectXnbFiles, compilePatterns } from './utils.ts';
 import { unpackFileSync } from './unpack_file.ts';
 import { Logger } from '@lijspoop/xnb-utils';
+import type { PluginDefinition } from '@lijspoop/xnb';
+
+type WorkerUnpackOptions = Pick<
+	UnpackFileOptions,
+	| 'types'
+	| 'pako'
+	| 'output'
+	| 'outputRelative'
+	| 'overwrite'
+	| 'outputMode'
+	| 'logLevel'
+	| 'plugins'
+>;
 
 interface WorkerTask {
 	filePath: string;
 	data: Uint8Array<ArrayBuffer>;
 	readTime: number;
-	options: Record<string, unknown>;
+	options: WorkerUnpackOptions;
 }
 
 function createWorkerPool(
 	workerCount: number,
 	workerScript: string,
-	plugins?: any,
+	plugins?: Array<string | PluginDefinition>,
 ) {
 	const workers: Worker[] = [];
 	const busyMap = new WeakMap<Worker, boolean>();
@@ -47,7 +60,7 @@ function createWorkerPool(
 function waitForWorkersIdle(
 	workers: Worker[],
 	busyMap: WeakMap<Worker, boolean>,
-	taskQueue: unknown[],
+	taskQueue: WorkerTask[],
 ): Promise<void> {
 	return new Promise<void>((resolve) => {
 		const check = () => {
@@ -111,7 +124,7 @@ export async function unpackDir(
 	);
 
 	// Базовые опции без output (output будет добавлен для каждого файла)
-	const baseOptions: Record<string, unknown> = {
+	const baseOptions: WorkerUnpackOptions = {
 		types: options?.types,
 		pako: options?.pako,
 		outputRelative: options?.outputRelative,
@@ -215,7 +228,7 @@ export async function unpackDir(
 						const outDir = path.join(rootDir, subDir === '.' ? '' : subDir);
 
 						// Создаём полную копию опций с output для конкретного файла
-						const fileOptions: Record<string, unknown> = { ...baseOptions };
+						const fileOptions: WorkerUnpackOptions = { ...baseOptions };
 
 						if (!options?.outputRelative) {
 							fileOptions.output = outDir;

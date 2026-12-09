@@ -57,7 +57,7 @@ export class ReaderResolver {
 	}
 
 	/** Запись контента (основной ридер – первый в списке). */
-	write(buffer: BufferWriter, content: any): void {
+	write(buffer: BufferWriter, content: unknown): void {
 		this.entries[0].definition.write(buffer, content, this);
 	}
 

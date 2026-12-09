@@ -10,6 +10,16 @@ import type {
 import { extractFileName, getXnbType } from './utils.ts';
 import { Logger } from '@lijspoop/xnb-utils';
 
+function getRawData(
+	options?: UnpackFileOptions,
+): Uint8Array<ArrayBuffer> | undefined {
+	if (!options || !('_rawData' in options)) return undefined;
+	const rawData: unknown = options._rawData;
+	return rawData instanceof Uint8Array
+		? rawData as Uint8Array<ArrayBuffer>
+		: undefined;
+}
+
 export async function unpackFileData(
 	data: Uint8Array<ArrayBuffer>,
 	options?: UnpackFileDataOptions,
@@ -143,9 +153,7 @@ export async function unpackFile(
 	}) | undefined
 > {
 	const log = new Logger(options?.logLevel ?? 'silent');
-	const rawData = (options as any)?._rawData as
-		| Uint8Array<ArrayBuffer>
-		| undefined;
+	const rawData = getRawData(options);
 
 	let readTime: number;
 	let data: Uint8Array<ArrayBuffer>;
@@ -231,9 +239,7 @@ export function unpackFileSync(
 	})
 	| undefined {
 	const log = new Logger(options?.logLevel ?? 'silent');
-	const rawData = (options as any)?._rawData as
-		| Uint8Array<ArrayBuffer>
-		| undefined;
+	const rawData = getRawData(options);
 
 	let readTime: number;
 	let data: Uint8Array<ArrayBuffer>;
