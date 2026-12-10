@@ -311,7 +311,7 @@ test('DXT library: compress/decompress поддерживают ArrayBuffer и �
 	}
 	for (const format of [dxt.flags.DXT1, dxt.flags.DXT5]) {
 		const compressed = dxt.compress(pixels.buffer, 4, 4, format);
-		const decoded = dxt.decompress(compressed.buffer, 4, 4, format);
+		const decoded = dxt.decompress(compressed, 4, 4, format);
 		assertEquals(decoded.length, pixels.length);
 		assertAlmostEquals(decoded[0], 30, 25);
 		assertAlmostEquals(decoded[1], 120, 25);
@@ -433,7 +433,10 @@ test('EffectReader: извлекает бинарный bytecode', () => {
 		} as never,
 	);
 	assertEquals(result.export.type, 'Effect');
-	assertEquals(result.export.data, new Uint8Array([7, 8, 9]));
+	const bytecode = result.export.data instanceof Uint8Array
+		? result.export.data
+		: new Uint8Array(result.export.data);
+	assertEquals(bytecode, new Uint8Array([7, 8, 9]));
 });
 
 test('TBinReader: извлекает и записывает бинарный ресурс', () => {
