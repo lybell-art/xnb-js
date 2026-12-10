@@ -203,7 +203,7 @@ test('parseGenericTypeString: разбирает простые и вложен�
 test('parseGenericTypeString: отклоняет некорректные скобки', async () => {
 	await assertThrows(
 		() => parseGenericTypeString('Array<Int32>>'),
-		'Invalid generic type string',
+		'Mismatched brackets',
 	);
 	await assertThrows(
 		() => parseGenericTypeString('Array<List<Int32>'),
@@ -250,6 +250,29 @@ test('PluginRegistry: упрощает массивные CLR-типы и выб
 		() => registry.simplifyType('Tests.MissingReader'),
 		'Non-implemented type',
 	);
+});
+
+test('PluginRegistry: конфликт короткого имени не блокирует уникальные fullTypes', () => {
+	const registry = new PluginRegistry();
+	const first: ReaderDefinitionBase<number> = {
+		type: 'FirstReader',
+		fullTypes: ['Tests.FirstReader'],
+		read: () => 1,
+		write: () => {},
+	};
+	const second: ReaderDefinitionBase<number> = {
+		type: 'SecondReader',
+		fullTypes: ['Tests.SecondReader'],
+		read: () => 2,
+		write: () => {},
+	};
+
+	registry.registerReaders({ SharedName: first });
+	registry.registerReaders({ SharedName: second });
+
+	assertEquals(registry.resolveReader('SharedName'), first);
+	assertEquals(registry.resolveReader('Tests.SecondReader'), second);
+	assertEquals(registry.resolveSimple('SecondReader'), second);
 });
 
 test('PluginRegistry: регистрирует enums и определяет их', () => {

@@ -1,6 +1,7 @@
 import { XnbError } from '@lijspoop/xnb-utils';
 import type { BufferReader, BufferWriter } from './index.ts';
 import type {
+	GenericReaderFactory,
 	PluginRegistry,
 	ReaderDefinitionBase,
 	RegisteredGenericReaders,
@@ -75,10 +76,14 @@ export class ReaderResolver {
 		name: K,
 	): RegisteredGenericReaders[K];
 
-	getReader(name: string): ReaderDefinitionBase {
+	getReader(name: string): ReaderDefinitionBase | GenericReaderFactory {
 		const def = this.registry.resolveSimple(name);
-		if (!def) throw new XnbError(`Reader "${name}" not found in registry`);
-		return def;
+		if (def) return def;
+
+		const genericFactory = this.registry.getGenericFactory(name);
+		if (genericFactory) return genericFactory;
+
+		throw new XnbError(`Reader "${name}" not found in registry`);
 	}
 }
 

@@ -85,48 +85,7 @@ export function parseGenericTypeString(type: string): ParsedGenericType | null {
 	return { name, args };
 }
 
-/**
- * Сигнатура для хранения generic-фабрик.
- * Конкретные аргументы и возвращаемые типы сохраняются
- * в исходных определениях фабрик.
- */
-export type GenericReaderFactory = (
-	...readers: never[]
-) => unknown;
-
-function isReaderDefinition(
-	value: unknown,
-): value is ReaderDefinitionBase {
-	if (typeof value !== 'object' || value === null) return false;
-
-	const record = value as Record<string, unknown>;
-
-	return typeof record.type === 'string' &&
-		typeof record.read === 'function' &&
-		typeof record.write === 'function';
-}
-
-/**
- * Вызывает generic-фабрику после разрешения её аргументов.
- */
-function invokeGenericFactory(
-	factory: GenericReaderFactory,
-	readers: ReaderDefinitionBase[],
-): ReaderDefinitionBase {
-	const invoke = factory as unknown as (
-		...readers: ReaderDefinitionBase[]
-	) => unknown;
-
-	const result = invoke(...readers);
-
-	if (!isReaderDefinition(result)) {
-		throw new XnbError(
-			'Generic reader factory returned an invalid reader definition',
-		);
-	}
-
-	return result;
-}
+export type GenericReaderFactory = (...readers: never[]) => unknown;
 
 // ---------------------------------------------------------------------------
 // Реестр плагинов
@@ -166,6 +125,14 @@ function parseClrGenericType(type: string): ParsedGenericType | null {
 	return { name, args };
 }
 
+function isReaderDefinitionBase(value: unknown): value is ReaderDefinitionBase {
+	if (value === null || typeof value !== 'object') return false;
+	const record = value as Record<string, unknown>;
+	return typeof record.type === 'string' &&
+		typeof record.read === 'function' &&
+		typeof record.write === 'function';
+}
+
 export class PluginRegistry {
 	private readers = new Map<string, ReaderDefinitionBase>();
 	private genericReaders = new Map<string, GenericReaderFactory>();
@@ -192,24 +159,21 @@ export class PluginRegistry {
 
 	registerReaders(readers: Record<string, ReaderDefinitionBase>): void {
 		for (const [key, def] of Object.entries(readers)) {
-			const alreadyExists = this.readers.has(key);
-
-			if (alreadyExists) {
-				// // Для дубликатов можно дополнительно подсветить
-				// console.warn(`[registerReaders] ⚠️ SKIPPED duplicate: "${key}"`);
-				continue;
+			// Не заменяем существующие имена, но продолжаем регистрировать
+			// свободные полные имена даже при конфликте короткого псевдонима.
+			if (!this.readers.has(key)) {
+				this.readers.set(key, def);
 			}
-
-			// Если не существует, регистрируем
-			this.readers.set(key, def);
 
 			if (def.fullTypes && Array.isArray(def.fullTypes)) {
 				for (const fullType of def.fullTypes) {
-					this.readers.set(fullType, def);
+					if (!this.readers.has(fullType)) {
+						this.readers.set(fullType, def);
+					}
 				}
 			}
 
-			if (def.type) {
+			if (def.type && !this.simpleIndex.has(def.type)) {
 				this.simpleIndex.set(def.type, def);
 			}
 		}
@@ -264,36 +228,41 @@ export class PluginRegistry {
 
 	/**
 	 * Разрешает generic-ридер, принимая строку в одном из двух форматов:
-	 * - упрощённый: Array\<String\>
+	 * - упрощённый: Array<Int32>
 	 * - полный CLR:  Microsoft.Xna.Framework.Content.ArrayReader[[System.String]]
 	 */
 	resolveGenericReader(typeString: string): ReaderDefinitionBase | undefined {
+		// 1. Пробуем упрощённый формат (Name<...>)
 		let parsed = parseGenericTypeString(typeString);
-
+		// 2. Если не получилось, пробуем CLR-формат (Name[[...]])
 		if (!parsed) {
 			parsed = parseClrGenericType(typeString);
 		}
-
 		if (!parsed) return undefined;
 
+		// Ищем фабрику по имени generic-ридера
 		const factory = this.getGenericFactory(parsed.name);
 		if (!factory) return undefined;
 
-		const argReaders: ReaderDefinitionBase[] = [];
+		// Разрешаем аргументы (они сами могут быть generic или простыми)
+		const argReaders = parsed.args.map((arg) => this.resolveType(arg));
 
-		for (const arg of parsed.args) {
-			const reader = this.resolveType(arg);
-
-			if (!reader) {
-				throw new XnbError(
-					`Cannot resolve all arguments of generic type "${typeString}"`,
-				);
-			}
-
-			argReaders.push(reader);
+		if (argReaders.some((r) => !r)) {
+			throw new XnbError(
+				`Cannot resolve all arguments of generic type "${typeString}"`,
+			);
 		}
 
-		return invokeGenericFactory(factory, argReaders);
+		const invoke = factory as unknown as (
+			...readers: ReaderDefinitionBase[]
+		) => unknown;
+		const result = invoke(...(argReaders as ReaderDefinitionBase[]));
+		if (!isReaderDefinitionBase(result)) {
+			throw new XnbError(
+				`Generic reader factory "${parsed.name}" returned an invalid reader definition`,
+			);
+		}
+		return result;
 	}
 
 	/** Получить generic-фабрику */
