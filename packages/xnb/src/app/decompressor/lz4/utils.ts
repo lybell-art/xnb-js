@@ -47,6 +47,6 @@ export default class LZ4Utils {
 		const al = a & 65535;
 		const bh = b >>> 16;
 		const bl = b & 65535;
-		return (al * bl + (ah * bl + al * bh) << 16) | 0;
+		return (al * bl + ((ah * bl + al * bh) << 16)) | 0;
 	}
 }
