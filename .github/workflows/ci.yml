@@ -3,12 +3,32 @@ name: CI
 on:
   push:
   pull_request:
+    branches:
+      - dev
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  validate-main-source:
+    name: Validate main PR source
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Require PR from repository dev branch
+        env:
+          PR_HEAD_REF: ${{ github.head_ref }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$PR_HEAD_REF" != "dev" ] || [ "$PR_HEAD_REPO" != "$REPOSITORY" ]; then
+            echo "::error::Pull requests into main must come from the dev branch in this repository."
+            exit 1
+          fi
+
   test:
     name: Deno CI (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
