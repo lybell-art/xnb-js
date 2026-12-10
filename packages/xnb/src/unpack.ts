@@ -15,19 +15,20 @@ import {
 export async function unpackToXnbData(
 	file: File | Uint8Array<ArrayBuffer>,
 ): Promise<XnbData | Error> {
-	if (typeof window !== 'undefined') {
-		const fileAsFile = file as File;
-		const [, extension] = extractFileName(fileAsFile.name);
+	if (typeof File !== 'undefined' && file instanceof File) {
+		const [, extension] = extractFileName(file.name);
 
 		if (extension !== 'xnb') {
 			return new Error('Invalid XNB File!');
 		}
 
-		const buffer = await fileAsFile.arrayBuffer();
-		return bufferToXnb(buffer);
+		return bufferToXnb(await file.arrayBuffer());
 	}
 
-	return bufferToXnb((file as Uint8Array<ArrayBuffer>).buffer);
+	// Копируем только выбранный диапазон, не полагаясь на byteOffset
+	// исходного представления и не передавая в парсер посторонние байты.
+	const bytes = file as Uint8Array<ArrayBuffer>;
+	return bufferToXnb(Uint8Array.from(bytes).buffer);
 }
 
 /**

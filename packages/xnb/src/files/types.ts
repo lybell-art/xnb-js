@@ -33,6 +33,8 @@ export interface ExportFilesOptions {
 	json?: boolean;
 	fileName?: string | null;
 	pako?: PakoOptions;
+	/** Возвращать строки и ArrayBuffer без обёртки в Blob. */
+	useBlob?: boolean;
 }
 
 export interface ResolveImportsConfig {
@@ -43,6 +45,8 @@ export interface ResolveImportsConfig {
 export interface ExportContentOptions {
 	jsonContent?: boolean;
 	pako?: PakoOptions;
+	/** Возвращать строки и ArrayBuffer без обёртки в Blob. */
+	useBlob?: boolean;
 }
 
 export type LogLevel = 'silent' | 'error' | 'info' | 'verbose';

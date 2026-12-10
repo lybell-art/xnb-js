@@ -115,6 +115,7 @@ export function unpackFileDataSync(
 	const blobs = xnb.xnbDataToBlobData(xnbData, {
 		json: true,
 		pako: options?.pako,
+		useBlob: false,
 	});
 	const tConvert = performance.now() - tConvertStart;
 
@@ -128,8 +129,10 @@ export function unpackFileDataSync(
 		rawContent = file.data;
 	} else if (file.data instanceof ArrayBuffer) {
 		rawContent = new Uint8Array(file.data);
+	} else if (typeof file.data === 'string') {
+		rawContent = new TextEncoder().encode(file.data);
 	} else {
-		throw new Error('Синхронная распаковка не поддерживает Blob или строку');
+		throw new Error('Синхронная распаковка не поддерживает данный тип данных');
 	}
 
 	return {

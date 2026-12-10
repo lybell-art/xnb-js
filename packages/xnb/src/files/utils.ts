@@ -149,7 +149,7 @@ function toBlobValue(data: unknown): BlobData['data'] {
 	if (
 		typeof SharedArrayBuffer === 'function' &&
 		data instanceof SharedArrayBuffer
-	) return new Uint8Array(data);
+	) return Uint8Array.from(new Uint8Array(data));
 	if (ArrayBuffer.isView(data)) {
 		return Uint8Array.from(
 			new Uint8Array(data.buffer, data.byteOffset, data.byteLength),
@@ -163,42 +163,43 @@ function toBlobValue(data: unknown): BlobData['data'] {
 
 function toBlobPart(data: BlobData['data']): BlobPart {
 	if (typeof data === 'string') return data;
-
-	if (typeof Blob === 'function' && data instanceof Blob) {
-		return data;
-	}
-
+	if (typeof Blob === 'function' && data instanceof Blob) return data;
 	if (data instanceof ArrayBuffer) return data;
-
-	if (data instanceof Uint8Array) {
-		return Uint8Array.from(data);
-	}
-
+	if (data instanceof Uint8Array) return Uint8Array.from(data);
 	if (
 		typeof SharedArrayBuffer === 'function' &&
 		data instanceof SharedArrayBuffer
 	) {
 		return Uint8Array.from(new Uint8Array(data));
 	}
-
 	throw new TypeError('Unsupported data type for blob export');
 }
 
-export function makeBlob(data: unknown, dataType?: string): BlobData {
+export function makeBlob(
+	data: unknown,
+	dataType?: string,
+	options: { useBlob?: boolean } = {},
+): BlobData {
 	const blobValue = toBlobValue(data);
 	if (blobValue instanceof Uint8Array) {
 		const effectiveType = dataType ?? guessDataType(blobValue);
-		return { data: blobValue, extension: getExtension(effectiveType) };
+		return {
+			data: blobValue,
+			extension: getExtension(effectiveType, effectiveType ?? 'bin'),
+		};
 	}
-	if (typeof Blob === 'function') {
+	if (options.useBlob !== false && typeof Blob === 'function') {
 		return {
 			data: new Blob([toBlobPart(blobValue)], {
 				type: getMimeType(dataType),
 			}),
-			extension: getExtension(dataType),
+			extension: getExtension(dataType, dataType ?? 'bin'),
 		};
 	}
-	return { data: blobValue, extension: getExtension(dataType) };
+	return {
+		data: blobValue,
+		extension: getExtension(dataType, dataType ?? 'bin'),
+	};
 }
 
 export function compilePatterns(

@@ -131,7 +131,7 @@ export class XnbConverter {
 			const version = this.buffer.readInt32();
 			readers.push({ type, version });
 		}
-		Debug(readers.map((r) => this.registry.simplifyType(r.type)).join(', '));
+		Debug(readers.map((reader) => reader.type).join(', '));
 
 		const readerEntries = readers.map(({ type }) => {
 			const def = this.registry.resolveReader(type);

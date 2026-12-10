@@ -1,4 +1,4 @@
-import type { XnbData } from '../core.ts';
+import type { XnbData } from '@lijspoop/xnb';
 
 import { XnbError } from '@lijspoop/xnb-utils';
 import * as YAML from '@eemeli/yaml';
@@ -59,11 +59,10 @@ export function exportToBlobData(
 				pako: options?.pako,
 			});
 		}
-
-		return makeBlob(data, dataType);
+		return makeBlob(data, dataType, { useBlob: options?.useBlob });
 	} else if (options?.jsonContent) {
 		const contentJson = JSON.stringify(content, null, '\t');
-		return makeBlob(contentJson, 'json');
+		return makeBlob(contentJson, 'json', { useBlob: options?.useBlob });
 	}
 	return null;
 }
@@ -74,6 +73,7 @@ export function xnbDataToBlobData(
 		yaml,
 		json,
 		pako,
+		useBlob,
 		fileName = null,
 	}: ExportFilesOptions = {},
 ): BlobData[] {
@@ -81,7 +81,11 @@ export function xnbDataToBlobData(
 	if (!xnbData?.content) throw new XnbError('Invalid object!');
 	const blobs: BlobData[] = [];
 	const { content } = xnbData;
-	const contentBlob = exportToBlobData(content, { jsonContent: json, pako });
+	const contentBlob = exportToBlobData(content, {
+		jsonContent: json,
+		pako,
+		useBlob,
+	});
 	if (contentBlob !== null) blobs.push(contentBlob);
 	if (json) return blobs;
 	const resultJSON = JSON.stringify(
@@ -101,7 +105,7 @@ export function xnbDataToBlobData(
 	if (yaml) {
 		result = YAML.stringify(JSON.parse(resultJSON));
 	}
-	const metaBlob = makeBlob(result, yaml ? 'yaml' : 'json');
+	const metaBlob = makeBlob(result, yaml ? 'yaml' : 'json', { useBlob });
 	blobs.unshift(metaBlob);
 
 	return blobs;

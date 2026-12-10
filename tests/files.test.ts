@@ -235,6 +235,12 @@ test('makeBlob: принимает массив чисел и ArrayBuffer', () =
 	assertEquals(blobData.extension, 'dat');
 });
 
+test('makeBlob: useBlob=false сохраняет строковое содержимое без Blob', () => {
+	const result = makeBlob('{"ok":true}', 'json', { useBlob: false });
+	assertEquals(result.data, '{"ok":true}');
+	assertEquals(result.extension, 'json');
+});
+
 test('makeBlob: принимает DataView и копирует только выбранный диапазон', () => {
 	const source = new Uint8Array([99, 4, 5, 99]);
 	const view = new DataView(source.buffer, 1, 2);
@@ -458,9 +464,11 @@ test('resolveImports: импортирует PNG и сохраняет разм�
 
 test('resolveImports: принимает Blob и typed array views для внешних файлов', async () => {
 	const pngBytes = toPNG(1, 1, new Uint8Array([5, 10, 15, 255]));
+	const pngBuffer = new ArrayBuffer(pngBytes.byteLength);
+	new Uint8Array(pngBuffer).set(pngBytes);
 	const pngResult = await resolveImports({
 		json: JSON.stringify(makeVector2Json({ export: 'textures/blob.png' })),
-		png: new Blob([pngBytes]),
+		png: new Blob([pngBuffer]),
 	});
 	assert(pngResult.content.export);
 	assertEquals(pngResult.content.export.data, new Uint8Array([5, 10, 15, 255]));
@@ -685,10 +693,10 @@ test('unpackToXnbData и unpackToContent: поддерживают Uint8Array', 
 
 	const content = await unpackToContent(new Uint8Array(buffer));
 	assertEquals(content.type, 'json');
-	assertEquals(
-		content.content,
-		JSON.stringify({ x: 1.25, y: -2.5 }, null, '\t'),
-	);
+	const contentText = content.content instanceof Blob
+		? await content.content.text()
+		: content.content;
+	assertEquals(contentText, JSON.stringify({ x: 1.25, y: -2.5 }, null, '\t'));
 	assertEquals(bufferToContent(buffer).type, 'json');
 });
 
