@@ -10,5 +10,7 @@ temp
 
 dist
 npm
-packed*
-unpacked
+
+# Local-only original game resources used by integration tests.
+/tests/real-assets/**
+!/tests/real-assets/README.md

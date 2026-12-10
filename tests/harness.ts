@@ -3,12 +3,18 @@ export type TestFn = () => void | Promise<void>;
 interface TestCase {
 	name: string;
 	fn: TestFn;
+	skipReason?: string;
 }
 
 const tests: TestCase[] = [];
 
 export function test(name: string, fn: TestFn): void {
 	tests.push({ name, fn });
+}
+
+/** Register a test that is intentionally skipped when its external fixture is unavailable. */
+export function skip(name: string, reason: string): void {
+	tests.push({ name, fn: () => {}, skipReason: reason });
 }
 
 export function assert(
@@ -119,8 +125,14 @@ export async function assertThrows(
 export async function runTests(): Promise<void> {
 	let passed = 0;
 	let failed = 0;
+	let skipped = 0;
 
-	for (const { name, fn } of tests) {
+	for (const { name, fn, skipReason } of tests) {
+		if (skipReason) {
+			skipped++;
+			console.log(`  SKIP  ${name}\n        ${skipReason}`);
+			continue;
+		}
 		try {
 			await fn();
 			passed++;
@@ -135,6 +147,8 @@ export async function runTests(): Promise<void> {
 		}
 	}
 
-	console.log(`\n${passed} passed, ${failed} failed, ${tests.length} total`);
+	console.log(
+		`\n${passed} passed, ${failed} failed, ${skipped} skipped, ${tests.length} total`,
+	);
 	if (failed > 0) Deno.exit(1);
 }
