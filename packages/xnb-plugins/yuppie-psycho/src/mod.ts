@@ -1,4 +1,4 @@
-import readers from './readers.ts';
+import { readers } from './readers.ts';
 
 export { readers };
 

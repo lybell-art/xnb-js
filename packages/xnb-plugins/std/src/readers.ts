@@ -25,7 +25,7 @@ import { ListReader } from './readers/ListReader.ts';
 import { NullableReader } from './readers/NullableReader.ts';
 import { ReflectiveReader } from './readers/ReflectiveReader.ts';
 
-export const Readers = {
+export const readers = {
 	'BmFont': BmFontReader,
 	'Boolean': BooleanReader,
 	'Char': CharReader,
@@ -47,7 +47,7 @@ export const Readers = {
 	'Video': VideoReader,
 };
 
-export const GenericReaders = {
+export const genericReaders = {
 	'Array': ArrayReader,
 	'Dictionary': DictionaryReader,
 	'List': ListReader,
@@ -82,3 +82,5 @@ export {
 	Vector4Reader,
 	VideoReader,
 };
+
+export default { readers, genericReaders };

@@ -12,9 +12,11 @@ import { FntContentReader } from './readers/FntContentReader.ts';
 import { PngReader } from './readers/PngReader.ts';
 import { XmlContentReader } from './readers/XmlContentReader.ts';
 
-export default {
+export const readers = {
 	'Config': ConfigReader,
 	'FntContent': FntContentReader,
 	'Png': PngReader,
 	'XmlContent': XmlContentReader,
 };
+
+export default readers;

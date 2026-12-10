@@ -1,8 +1,8 @@
 export * from './readers.ts';
 
-import { GenericReaders, Readers } from './readers.ts';
+import { genericReaders, readers } from './readers.ts';
 
-export default { readers: Readers, genericReaders: GenericReaders };
+export default { readers: readers, genericReaders: genericReaders };
 
 import type {
 	ArrayReader,

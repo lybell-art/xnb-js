@@ -5,7 +5,9 @@ import { XmlContentReader } from './readers/XmlContentReader.ts';
 
 export { BitmapFontContentReader, XmlContentReader };
 
-export default {
+export const readers = {
 	'BitmapFontContent': BitmapFontContentReader,
 	'XmlContent': XmlContentReader,
 };
+
+export default readers;

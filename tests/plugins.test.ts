@@ -33,6 +33,18 @@ function asRecord(value: unknown): Record<string, unknown> {
 }
 
 test('Catechesis plugin: регистрация подключает ConfigReader, PngReader и XML/FNT readers', async () => {
+	const pluginReaders = CatechesisPlugin.readers;
+	assert(pluginReaders, 'Catechesis plugin must export its reader map');
+	assertEquals(
+		Object.keys(pluginReaders).sort(),
+		['Config', 'FntContent', 'Png', 'XmlContent'],
+		'Catechesis reader map must contain its four custom readers',
+	);
+	assertEquals(
+		pluginReaders.Config.fullTypes?.[0],
+		'game.content.ConfigReader',
+		'ConfigReader must expose its full XNB reader name',
+	);
 	const registry = new PluginRegistry();
 	await registerPlugins([CatechesisPlugin], registry);
 	assertEquals(
