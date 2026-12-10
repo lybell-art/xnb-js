@@ -23,7 +23,13 @@ export function searchElement(
 
 export function extractFileName(fullname: string): [string, string | null] {
 	const matcher = fullname.match(/(.*)\.([^\s.]+)$/);
-	if (matcher === null) return [fullname, null];
+	const basename = fullname.slice(
+		Math.max(fullname.lastIndexOf('/'), fullname.lastIndexOf('\\')) + 1,
+	);
+	if (
+		matcher === null ||
+		(basename.startsWith('.') && !basename.slice(1).includes('.'))
+	) return [fullname, null];
 	return [matcher[1], matcher[2]];
 }
 
